@@ -24,12 +24,20 @@ Las reglas de todas las fichas juntas dejan un único código, y ninguna ficha s
 
 ## Usarlo
 
-Abre `index.html` en un navegador. No hay que instalar ni compilar nada. La letra se carga de Google Fonts; sin conexión se usa una del sistema.
+Juega en https://sgalsant.github.io/resecret/. Desde el botón del QR puedes:
+
+- **Pasar la dirección a otra persona**, con o sin el reto que estás jugando. Un enlace como `.../resecret/#M-K7P2Q` abre ese reto.
+- **Instalar el juego** en el móvil, la tableta o el ordenador. Después funciona sin conexión.
+
+También puedes descargar el repositorio y abrir `index.html`. No hay que compilar nada ni se carga nada de otros servidores.
 
 ## Archivos
 
 - `index.html`: interfaz.
 - `motor.js`: fichas, generador de retos, pistas y rival automático.
+- `sw.js` y `manifest.webmanifest`: instalación y juego sin conexión. Si añades un archivo que use la página, inclúyelo en la lista de `sw.js`.
+- `iconos/`: iconos de la aplicación.
+- `externo/`: componentes de terceros con su propia licencia: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4, de Kazuhiko Arase (MIT), y la letra [Rubik](https://github.com/googlefonts/rubik) (SIL Open Font License, en `rubik-OFL.txt`).
 - `tests/`: pruebas del motor. Se ejecutan con `node --test tests/*.test.js` (Node 18 o posterior).
 
 ## Origen

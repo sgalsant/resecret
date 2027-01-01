@@ -55,3 +55,12 @@ test('los ejemplos de ayuda son correctos en todas las familias', () => {
     if (e.nada) assert.ok(!F.leyes.some(l => l[1](e.nada.c)));
   });
 });
+
+test('sin conexión: existen todos los archivos que se guardan y los iconos del manifiesto', () => {
+  const fs = require('node:fs'), path = require('node:path'), raiz = path.join(__dirname, '..');
+  const lista = [...fs.readFileSync(path.join(raiz, 'sw.js'), 'utf8').match(/ARCHIVOS = \[(.*?)\]/s)[1].matchAll(/'([^']+)'/g)].map(m => m[1]);
+  const iconos = JSON.parse(fs.readFileSync(path.join(raiz, 'manifest.webmanifest'), 'utf8')).icons.map(i => i.src);
+  for (const a of [...lista, ...iconos]) assert.ok(fs.existsSync(path.join(raiz, a)), a);
+  const html = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8');
+  for (const [, a] of html.matchAll(/<(?:script|link)[^>]*(?:src|href)="([^"]+)"/g)) assert.ok(lista.includes(a), 'falta en sw.js: ' + a);
+});

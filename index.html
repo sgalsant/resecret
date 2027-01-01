@@ -3,8 +3,12 @@
 <title>Resecret</title>
 <meta name="claude:search" content="Juego de deducción lógica para una persona, en español, con tarjetas perforadas inspiradas en los telares de Jacquard. Se eligen tres tarjetas, se apilan sobre una ficha y el único agujero que las atraviesa muestra si el código cumple su regla oculta. Tres niveles, reto del día, códigos para compartir, pistas y marcador. Rompecabezas de lógica, descifrar códigos, tarjetas perforadas.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<meta name="theme-color" content="#2546b8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/icono-192.png" type="image/png">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
 <style>
+@font-face{font-family:Rubik;src:url(externo/rubik.woff2) format("woff2");font-weight:400 800;font-display:swap}
 :root{--mesa:#2546b8;--mesa2:#1b3594;--ink:#111a42;--luna:#ffcf33;--ola:#a9dcff;--rayo:#ff6b52;--pap:#fff;--gris:#e6eaf7;--soft:#4a5480}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color-scheme:light;background:var(--mesa);color:var(--ink);font:500 16px/1.35 Rubik,"Trebuchet MS",sans-serif;overflow-x:clip;min-height:100vh;touch-action:manipulation}
@@ -15,7 +19,8 @@ button:disabled{cursor:default;opacity:.5}
 header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;max-width:1240px;margin:auto;padding:12px 16px;color:#fff}
 h1{font-size:30px;line-height:1.05;font-weight:800;margin:0}
 header p{margin:0;flex:1 1 120px}
-nav{display:flex;gap:8px}nav button{background:var(--mesa2);color:#fff}
+nav{display:flex;gap:8px}nav button{background:var(--mesa2);color:#fff}nav svg{display:block}
+.qr{display:block;width:min(100%,250px);margin:0 auto 6px;background:#fff}.dir{text-align:center;font-weight:700;overflow-wrap:anywhere}dialog h3{font-size:19px;margin:18px 0 6px;padding-top:14px;border-top:2px solid var(--gris)}@media(max-width:380px){nav{gap:6px}nav button{padding:8px 12px}}
 main{max-width:1240px;margin:auto;padding:0 16px 28px;display:grid;gap:18px;align-items:start}
 .pila{display:block;width:100%;max-width:560px;margin:auto;height:auto;overflow:visible}
 .capa{animation:cae .32s cubic-bezier(.2,.8,.3,1)}
@@ -93,7 +98,7 @@ label.ch{display:flex;gap:10px;align-items:center;min-height:44px}label.ch input
 <symbol id="O" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" d="M2 7q4-5 8 0t8 0M2 14q4-5 8 0t8 0"/></symbol>
 <symbol id="R" viewBox="0 0 20 20"><path fill="currentColor" d="M12.500 0 3 11.500h5.500L6.500 20 17 7.500h-6z"/></symbol>
 </defs></svg>
-<header><h1>Resecret</h1><p id="sub"></p><nav><button id="bN">Partida</button><button id="bP">Pista</button><button id="bC">Reglas</button></nav></header>
+<header><h1>Resecret</h1><p id="sub"></p><nav><button id="bN">Partida</button><button id="bP">Pista</button><button id="bC">Reglas</button><button id="bQ" aria-label="Compartir e instalar"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2z"/><path fill="currentColor" d="M11 11h3v3h-3zM15 15h4v4h-4zM16 11h3v2h-3zM11 16h2v3h-2zM4 4h2v2H4zM14 4h2v2h-2zM4 14h2v2H4z"/></svg></button></nav></header>
 <main>
 <section class="mesa" aria-label="Mesa">
 <svg class="pila" id="pila" viewBox="0 0 396 296" role="img"></svg>
@@ -126,6 +131,16 @@ label.ch{display:flex;gap:10px;align-items:center;min-height:44px}label.ch input
 <p><b>Gana a la máquina.</b> Cada reto tiene una meta de rondas, la que necesitó la máquina. Ganas si la igualas o la mejoras sin usar pistas. En nivel fácil te da una ronda de ventaja.</p>
 <div class="fila"><button class="pri" id="bG">Partida guiada</button><button class="sec" data-c>Ir al juego</button></div></dialog>
 <dialog id="dH" aria-labelledby="tH"><h2 id="tH" class="blanco"></h2><div id="cH" class="blanco"></div><div class="fila"><button class="pri" data-c>Entendido</button></div></dialog>
+<dialog id="dQ" aria-labelledby="tQ"><h2 id="tQ">Pásaselo a otra persona</h2>
+<p>Que apunte con la cámara a este código.</p>
+<svg class="qr" id="qr" role="img" aria-label="Código QR con la dirección del juego"></svg>
+<p class="dir" id="dir"></p>
+<label class="ch"><input type="checkbox" id="con" checked><span id="cq"></span></label>
+<div class="fila" style="margin-top:4px"><button class="sec" id="bK">Copiar dirección</button><button class="sec" id="bM" hidden>Enviar</button></div>
+<h3>Instalar en este dispositivo</h3><div id="ins"></div>
+<div class="fila"><button class="pri" id="bI" hidden>Instalar Resecret</button></div>
+<div class="fila"><button class="sec" data-c>Volver</button></div></dialog>
+<dialog id="dR" aria-labelledby="tR"><h2 id="tR">Te han pasado un reto</h2><p id="pR"></p><div class="fila"><button class="sec" data-c>Seguir con mi partida</button><button class="pri" id="bJ">Jugar ese reto</button></div></dialog>
 <dialog id="dG" aria-labelledby="tG"><h2 id="tG">¡Ya sabes jugar!</h2><p>El código era 3 5 6. Has usado las tres ideas del juego:</p><ol><li>Con ✓, la regla es una de las opciones que tu código cumple.</li><li>Con ✗, es una de las que no cumple.</li><li>Si una opción dejara varios códigos posibles, es falsa.</li></ol><div class="fila"><button class="pri" id="bF">Jugar un reto fácil</button></div></dialog>
 <aside id="coach" aria-live="polite" hidden><div><p id="ct"></p><div class="fila"><button class="sec" id="cx">Salir</button><button class="pri" id="cs">Siguiente</button></div></div></aside>
 <dialog id="dE" aria-labelledby="tE"><h2 id="tE">¿Es este el código secreto?</h2><div class="gran blanco" id="cE"></div><p id="pE" class="blanco"></p>
@@ -133,6 +148,7 @@ label.ch{display:flex;gap:10px;align-items:center;min-height:44px}label.ch input
 <dialog id="dF" aria-labelledby="tF"><h2 id="tF"></h2><div class="gran blanco" id="cF"></div><p id="pF"></p><table class="tab" id="rF"></table>
 <div class="fila"><button class="sec" id="bX">Copiar resultado</button><button class="pri" id="bO">Otra partida</button></div><div class="fila"><button class="sec" data-c>Ver las fichas</button></div></dialog>
 <script src="motor.js"></script>
+<script src="externo/qrcode.js"></script>
 <script>{
 const $ = i => document.getElementById(i), DD = ['L', 'O', 'R'], ABC = 'ABCDEF', COL = ['var(--luna)', 'var(--ola)', 'var(--rayo)'];
 const ic = d => `<svg class="ic ${d}" viewBox="0 0 20 20" role="img" aria-label="${Motor.NOM[DD.indexOf(d)]}"><use href="#${d}"/></svg>`;
@@ -371,21 +387,69 @@ function guiar() {
   document.querySelectorAll('dialog[open]').forEach(d => d.close());
   guia = { i: 0, visto: -1, antes: guia ? guia.antes : s };
   g = Motor.guiada(); s = { e: 2, cod: '', cur: [1, 2, 3], r: [], l: {}, n: {}, f: [], p: 0, fin: '' };
+  $('bF').textContent = recibido() ? 'Jugar el reto que te han pasado' : 'Jugar un reto fácil';
   vista = null; tachar = false; aviso(''); todo();
 }
+const recibido = () => guia.antes.env && !guia.antes.r.length;
 function salirGuia(cod) { const a = guia.antes; guia = null; cod ? abrir(cod) : abrir(a.cod, a); scrollTo(0, 0); }
 // Durante la guía solo responde lo que toca en cada paso.
 document.addEventListener('click', e => { if (guia && !e.target.closest('#coach,dialog,' + PASOS[guia.i][1])) { e.preventDefault(); e.stopPropagation(); } }, true);
 $('cs').onclick = () => { guia.i++; todo(); };
 $('cx').onclick = () => salirGuia();
 $('bG').onclick = guiar;
-$('bF').onclick = () => { $('dG').close(); salirGuia('F-' + nueva()); };
+$('bF').onclick = () => { $('dG').close(); salirGuia(recibido() ? '' : 'F-' + nueva()); };
 $('dG').oncancel = () => salirGuia();
+
+/* Compartir e instalar. La dirección publicada es fija: el juego también se abre desde copias locales. */
+const WEB = 'https://sgalsant.github.io/resecret/', enWeb = location.href.startsWith(WEB);
+const direccion = () => WEB + ($('con').checked ? '#' + s.cod : '');
+function pintaQR() {
+  const q = qrcode(0, 'M'); q.addData(direccion()); q.make();
+  const n = q.getModuleCount(); let d = '';
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x + 4} ${y + 4}h1v1h-1z`;
+  $('qr').setAttribute('viewBox', `0 0 ${n + 8} ${n + 8}`);
+  $('qr').innerHTML = `<path fill="#fff" d="M0 0h${n + 8}v${n + 8}H0z"/><path fill="#111a42" shape-rendering="crispEdges" d="${d}"/>`;
+  $('dir').textContent = direccion().replace('https://', '');
+}
+let instalar = null;
+const instalada = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+function pintaInstalar() {
+  const u = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(u) || /Macintosh/.test(u) && navigator.maxTouchPoints > 1;
+  $('bI').hidden = !instalar || instalada();
+  $('ins').innerHTML = instalada() ? '<p>Ya la estás usando instalada. Funciona también sin conexión.</p>' :
+    !enWeb && !instalar ? `<p>Ábrela primero en su web y vuelve a este apartado: <a href="${WEB}">${WEB.replace('https://', '')}</a></p>` :
+    '<p>Tendrás su icono, como cualquier aplicación, y podrás jugar sin conexión.</p>' + (instalar ? '' : ios ? '<p>En Safari, toca el botón Compartir y elige <b>Añadir a pantalla de inicio</b>.</p>' :
+    /Android/.test(u) ? '<p>Abre el menú del navegador y elige <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.</p>' : '<p>En Chrome o Edge, busca <b>Instalar</b> en el menú o en la barra de direcciones.</p>');
+}
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); instalar = e; pintaInstalar(); });
+addEventListener('appinstalled', () => { instalar = null; pintaInstalar(); $('ins').innerHTML = '<p><b>Instalada.</b> Busca el icono de Resecret en tu dispositivo.</p>'; });
+$('bI').onclick = async () => { const e = instalar; if (!e) return; instalar = null; e.prompt(); await e.userChoice; pintaInstalar(); };
+$('bQ').onclick = () => { $('cq').textContent = `Incluir el reto que estoy jugando (${s.cod})`; $('bK').textContent = 'Copiar dirección'; $('bM').hidden = !(enWeb && navigator.share); pintaQR(); pintaInstalar(); $('dQ').showModal(); };
+$('con').onchange = () => { $('bK').textContent = 'Copiar dirección'; pintaQR(); };
+$('bK').onclick = async () => { try { await navigator.clipboard.writeText(direccion()); $('bK').textContent = 'Copiada'; } catch { getSelection().selectAllChildren($('dir')); $('bK').textContent = 'Selecciónala y cópiala'; } };
+$('bM').onclick = () => navigator.share({ title: 'Resecret', text: $('con').checked ? `¿Descifras el reto ${s.cod}?` : 'Resecret, juego de deducción', url: direccion() }).catch(() => {});
+
+// Dirección con reto (#M-K7P2Q): se abre, salvo que haya otra partida empezada; entonces se pregunta.
+function recibir() {
+  const m = /^#([FMD]-[A-Z0-9]{3,10})$/i.exec(location.hash); if (!m) return;
+  const cod = m[1].toUpperCase();
+  try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+  if (guia) salirGuia();
+  if (s.cod === cod) return;
+  const va = () => { abrir(cod); s.env = 1; guardar(); };
+  if (s.fin || !s.r.length && !s.f.length) return va();
+  $('pR').textContent = `Es el reto ${cod}. Si lo juegas, perderás la partida que tienes a medias (${s.cod}).`;
+  $('bJ').onclick = () => { $('dR').close(); va(); };
+  $('dR').showModal();
+}
+addEventListener('hashchange', recibir);
+if ('serviceWorker' in navigator && (enWeb || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 const arranca = d => {
   const st = d?.s || leer('partida', null);
   let ok = false; try { ok = !!st?.cod && abrir(st.cod, st); } catch {}
   if (!ok) { abrir('F-' + nueva()); if (!leer('visto', 0)) { poner('visto', 1); $('dC').showModal(); } }
+  recibir();
 };
 const H = window.claude?.hot; H?.ready ? H.ready(arranca) : arranca(H?.data ?? {});
 }</script></body></html>
