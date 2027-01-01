@@ -1,0 +1,10 @@
+node_modules/
+package-lock.json
+venv/
+__pycache__/
+tex/
+c2/
+p4/
+p5/
+f4/
+salida/

@@ -45,6 +45,7 @@ También puedes descargar el repositorio y abrir `index.html`. No hay que compil
 - `externo/`: componentes de terceros con su propia licencia: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4, de Kazuhiko Arase (MIT), y la letra [Rubik](https://github.com/googlefonts/rubik) (SIL Open Font License, en `rubik-OFL.txt`).
 - `progreso.js`: misión, estrellas, días y logros.
 - `sala.js` y `sala/`: sala de control y cámaras. Las imágenes y los vídeos son modelos 3D propios, calculados con Blender. El mapamundi usa datos de [Natural Earth](https://www.naturalearthdata.com/) (dominio público).
+- `herramientas/sala3d/`: programas que crean la sala y las cámaras en 3D. El juego no los necesita.
 - `tests/`: pruebas del motor. Se ejecutan con `node --test tests/*.test.js` (Node 18 o posterior).
 
 ## Origen
