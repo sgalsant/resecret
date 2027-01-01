@@ -15,8 +15,11 @@ Las reglas de todas las fichas juntas dejan un único código, y ninguna ficha s
 ## Qué incluye
 
 - Tres niveles: fácil (4 fichas), media (5) y difícil (6).
+- 52 familias de fichas en seis categorías: valor, orden, sumas, recuentos, pasos y relaciones. En un reto no se repite categoría.
 - Reto del día y códigos como `M-K7P2Q`, para que varias personas jueguen el mismo reto.
-- Pistas razonadas, notas y comparación con la máquina.
+- Partida guiada para aprender y ayuda con ejemplos en cada ficha.
+- Un rival: ganas si igualas o mejoras a la máquina sin pistas. Cuenta la racha de victorias.
+- Pistas razonadas y notas.
 - La partida y el marcador se guardan solo en el navegador.
 
 ## Usarlo

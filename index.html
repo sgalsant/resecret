@@ -51,6 +51,18 @@ main{max-width:1240px;margin:auto;padding:0 16px 28px;display:grid;gap:18px;alig
 .log td.f{font-size:15px;color:#b3230b}
 .fichas{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,152px),1fr))}
 .v{background:var(--pap);border-radius:6px 22px 6px 6px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 0 var(--mesa2)}
+.v{position:relative;border-top:9px solid var(--c)}
+.dib{position:absolute;top:10px;right:52px;width:48px;height:28px;fill:none;stroke:var(--c);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.dib .ll{fill:var(--c)}
+.ay{position:absolute;top:4px;right:6px;width:44px;height:44px;padding:0;background:none}.ay span{display:grid;place-items:center;width:30px;height:30px;margin:auto;border-radius:50%;background:var(--gris);font-size:17px}
+#coach{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--luna);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 0 var(--ink)}
+#coach>div{max-width:760px;margin:auto}#coach p{margin:0 0 8px}#coach .fila{margin:0;justify-content:flex-end}#coach .fila button{flex:0 1 auto;min-width:110px}
+#coach .pri{background:var(--ink);color:#fff}#coach .sec{background:#fff}#coach .ic{color:var(--ink)}
+.guia{padding-bottom:230px}.guia .foco{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 11px var(--ink);border-radius:10px;position:relative;z-index:2}
+.guia .v .foco{outline-color:var(--ink);outline-offset:2px;box-shadow:none}
+.ej{width:100%;border-collapse:collapse;margin:0 0 12px}.ej td,.ej th{padding:7px 4px;border-top:2px solid var(--gris);text-align:left}.ej td+td{white-space:nowrap;font-weight:700}
+.meta{display:block;font-weight:700}
+.c-valor{--c:#7440c9}.c-orden{--c:#00807a}.c-suma{--c:#b62a78}.c-cuenta{--c:#8a5a00}.c-pasos{--c:#3f6b1f}.c-pareja{--c:#111a42}
+.v h2 em{display:block;font-style:normal;font-size:14px;font-weight:500;line-height:1.3;margin-top:4px}
 .v h2{margin:0;font-size:17px;line-height:1.2;font-weight:700}
 .v h2 b{display:block;font-size:26px;font-weight:800;line-height:1.1}
 .v h2 small{display:block;font-size:14px;font-weight:500;color:var(--soft);margin-top:4px}
@@ -111,7 +123,11 @@ label.ch{display:flex;gap:10px;align-items:center;min-height:44px}label.ch input
 <p>Con las mismas tarjetas puedes hacer hasta tres comprobaciones. Si cambias alguna o haces una cuarta, empieza otra ronda. Gana quien usa menos rondas.</p>
 <p><b>Ejemplo.</b> Una ficha comprueba «¿Luna es par?» o «¿Luna es impar?», y no sabes cuál. Pruebas con Luna en 1 y sale ✗. Si comprobara «impar» habría salido ✓, así que comprueba «par»: la Luna secreta es par.</p>
 <p><b>El truco.</b> Las reglas de todas las fichas juntas dejan un único código, y ninguna ficha sobra. Una opción que no permita eso es falsa.</p>
-<div class="fila"><button class="pri" data-c>A jugar</button></div></dialog>
+<p><b>Gana a la máquina.</b> Cada reto tiene una meta de rondas, la que necesitó la máquina. Ganas si la igualas o la mejoras sin usar pistas. En nivel fácil te da una ronda de ventaja.</p>
+<div class="fila"><button class="pri" id="bG">Partida guiada</button><button class="sec" data-c>Ir al juego</button></div></dialog>
+<dialog id="dH" aria-labelledby="tH"><h2 id="tH" class="blanco"></h2><div id="cH" class="blanco"></div><div class="fila"><button class="pri" data-c>Entendido</button></div></dialog>
+<dialog id="dG" aria-labelledby="tG"><h2 id="tG">¡Ya sabes jugar!</h2><p>El código era 3 5 6. Has usado las tres ideas del juego:</p><ol><li>Con ✓, la regla es una de las opciones que tu código cumple.</li><li>Con ✗, es una de las que no cumple.</li><li>Si una opción dejara varios códigos posibles, es falsa.</li></ol><div class="fila"><button class="pri" id="bF">Jugar un reto fácil</button></div></dialog>
+<aside id="coach" aria-live="polite" hidden><div><p id="ct"></p><div class="fila"><button class="sec" id="cx">Salir</button><button class="pri" id="cs">Siguiente</button></div></div></aside>
 <dialog id="dE" aria-labelledby="tE"><h2 id="tE">¿Es este el código secreto?</h2><div class="gran blanco" id="cE"></div><p id="pE" class="blanco"></p>
 <div class="fila"><button class="sec" data-c>Seguir pensando</button><button class="pri" id="bS">Sí, comprobar</button></div></dialog>
 <dialog id="dF" aria-labelledby="tF"><h2 id="tF"></h2><div class="gran blanco" id="cF"></div><p id="pF"></p><table class="tab" id="rF"></table>
@@ -125,7 +141,15 @@ const marcaR = a => `<span class="m ${a ? 'si' : 'no'}" role="img" aria-label="$
 // Las claves de guardado conservan el nombre antiguo para no perder partidas ya empezadas.
 const leer = (k, d) => { try { return JSON.parse(localStorage.getItem('sintonia-' + k)) ?? d; } catch { return d; } };
 const poner = (k, v) => { try { localStorage.setItem('sintonia-' + k, JSON.stringify(v)); } catch {} };
-let g, s, vista = null, tachar = false, marca = leer('marcador', {}), auto = leer('auto', false), ver = leer('ver2', false);
+const DIB = { // dibujo de cada categoría de ficha
+  valor: '<path d="M4 20h40"/><circle cx="12" cy="20" r="2"/><circle cx="36" cy="20" r="2"/><circle cx="24" cy="20" r="6" class="ll"/><path d="M24 3v7"/>',
+  orden: '<path class="ll" d="M7 18h8v8H7zM20 10h8v16h-8zM33 3h8v23h-8z"/>',
+  suma: '<path d="M15 5v18M6 14h18M31 10h12M31 18h12"/>',
+  cuenta: '<path d="M10 5v18M18 5v18M26 5v18M34 5v18M5 20 39 8"/>',
+  pasos: '<path d="M5 22q7-20 14 0q7-20 14 0q5-14 10-4"/>',
+  pareja: '<circle cx="18" cy="14" r="10"/><circle cx="30" cy="14" r="10"/>'
+};
+let g, s, vista = null, tachar = false, marca = leer('marcador', {}), auto = leer('auto', false), ver = leer('ver2', false), guia = null;
 
 /* Tarjetas perforadas. Cada código ocupa una celda de una cuadrícula de 18 x 12, en orden barajado.
    La tarjeta «dial d, valor n» tiene un agujero en las 36 celdas cuyo código lleva n en d.
@@ -161,17 +185,21 @@ const hechas = () => s.r.length + s.f.length, pregs = () => s.r.reduce((n, r) =>
 const obs = () => s.r.flatMap(r => r.a.map(([t, a]) => ({ t, a, code: r.c })));
 const sabida = t => obs().find(o => o.t === t && igual(o.code, s.cur));
 const contra = (t, l) => obs().find(o => o.t === t && Motor.FAM[g.tubos[t]].v[l][Motor.idx(o.code)] !== o.a);
-const tachada = (t, l) => s.l[t + '-' + l] === 1 || auto && !!contra(t, l);
+const tachada = (t, l) => s.l[t + '-' + l] === 1 || auto && !guia && !!contra(t, l);
 
 function abrir(cod, st) {
   const m = /^([FMD])-([A-Z0-9]{3,10})$/.exec(cod.trim().toUpperCase());
   if (!m) return false;
-  g = Motor.crear(m[1], m[2]);
-  s = st || { cod: m[0], cur: [1, 2, 3], r: [], l: {}, n: {}, f: [], p: 0, fin: '' };
+  g = Motor.crear(m[1], m[2], st ? st.e || 1 : 2);
+  s = st || { e: 2, cod: m[0], cur: [1, 2, 3], r: [], l: {}, n: {}, f: [], p: 0, fin: '' };
   s.r = s.r.filter(r => r.a.length); vista = null; tachar = false; aviso(''); todo(); return true;
 }
-function guardar() { poner('partida', s); window.claude?.hot?.snapshot(() => ({ s })); }
+function guardar() { if (guia) return; poner('partida', s); window.claude?.hot?.snapshot(() => ({ s })); }
 function aviso(t) { $('av').hidden = !t; $('avt').innerHTML = t; }
+
+// Meta contra la máquina. En nivel fácil concede una ronda de ventaja y no cuenta comprobaciones.
+const meta = () => g.nivel === 'F' ? { r: g.par.r + 1, q: 0 } : { r: g.par.r, q: g.par.q };
+const ganada = () => { const o = meta(), h = hechas(); return s.fin === 'g' && !s.p && (h < o.r || h === o.r && (!o.q || pregs() <= o.q)); };
 
 // En nivel fácil se explica qué se deduce de la respuesta.
 function lectura(t, a) {
@@ -183,7 +211,8 @@ function lectura(t, a) {
 
 function todo() {
   const R = abierta(), fin = !!s.fin, a = vista === null ? null : Motor.prueba(g, vista, s.cur);
-  $('sub').textContent = `${Motor.NIV[g.nivel].n}, reto ${s.cod === hoy() ? 'de hoy' : s.cod}`;
+  const o = meta();
+  $('sub').innerHTML = guia ? 'Partida guiada' : `${Motor.NIV[g.nivel].n}, reto ${s.cod === hoy() ? 'de hoy' : s.cod}<span class="meta">Meta: ${pl(o.r, 'ronda')}${o.q ? ` y ${o.q} comprobaciones` : ''}</span>`;
   pila();
   $('rm').innerHTML = a === null ? '' : marcaR(a);
   const q = R ? 3 - R.a.length : 0, n = hechas();
@@ -199,9 +228,9 @@ function todo() {
   $('cas').classList.toggle('dos', g.tubos.length === 4);
   $('cas').innerHTML = g.tubos.map((f, t) => {
     const F = Motor.FAM[f];
-    return `<article class="v"><h2><b>${ABC[t]}</b>${pinta(F.t)}<small>Comprueba solo una de estas:</small></h2><ul>${F.leyes.map((l, i) => { const ok = fin ? g.ley[t] === i : s.l[t + '-' + i] === 2, x = fin ? !ok : !ok && tachada(t, i), c = F.v[i][Motor.idx(s.cur)]; return `<li><button class="ley ${ok ? 'ok' : x ? 't' : ''}" id="l${t}${i}" aria-label="¿${llano(l[0])}?${ok ? ', segura' : x ? ', tachada' : ''}" data-t="${t}" data-l="${i}" ${fin ? 'disabled style="opacity:1"' : ''}>¿${pinta(l[0])}?${ver && !fin ? `<small>${s.cur.join(' ')} ${c ? 'sí' : 'no'} la cumple</small>` : ''}</button></li>`; }).join('')}</ul><div class="chs">${obs().filter(o => o.t === t).map(o => `<span>${o.code.join(' ')} ${marcaR(o.a)}</span>`).join('')}</div></article>`;
+    return `<article class="v c-${F.cat}"><svg class="dib" viewBox="0 0 48 28" aria-hidden="true">${DIB[F.cat]}</svg><button class="ay" id="h${t}" data-h="${t}" aria-label="Ayuda de la ficha ${ABC[t]}"><span>?</span></button><h2><b>${ABC[t]}</b>${pinta(F.t)}${F.nota ? `<em>${F.nota}</em>` : ''}<small>Comprueba solo una de estas:</small></h2><ul>${F.leyes.map((l, i) => { const ok = fin ? g.ley[t] === i : s.l[t + '-' + i] === 2, x = fin ? !ok : !ok && tachada(t, i), c = F.v[i][Motor.idx(s.cur)]; return `<li><button class="ley ${ok ? 'ok' : x ? 't' : ''}" id="l${t}${i}" aria-label="¿${llano(l[0])}?${ok ? ', segura' : x ? ', tachada' : ''}" data-t="${t}" data-l="${i}" ${fin ? 'disabled style="opacity:1"' : ''}>¿${pinta(l[0])}?${ver && !fin ? `<small>${s.cur.join(' ')} ${c ? 'sí' : 'no'} la cumple</small>` : ''}</button></li>`; }).join('')}</ul><div class="chs">${obs().filter(o => o.t === t).map(o => `<span>${o.code.join(' ')} ${marcaR(o.a)}</span>`).join('')}</div></article>`;
   }).join('');
-  guardar();
+  guardar(); pasoGuia();
 }
 const pintar = () => { const id = document.activeElement?.id; todo(); if (id) $(id)?.focus({ preventScroll: true }); };
 const gran = c => c.map((n, i) => `<span>${ic(DD[i])}${n}</span>`).join('');
@@ -219,7 +248,9 @@ $('fi').onclick = e => {
   vista = t; pintar();
 };
 $('cas').onclick = e => {
-  const b = e.target.closest('button'); if (!b || s.fin) return;
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.h) return ayuda(+b.dataset.h);
+  if (s.fin) return;
   const k = b.dataset.t + '-' + b.dataset.l, v = s.l[k] || 0;
   s.l[k] = (v || (tachada(+b.dataset.t, +b.dataset.l) ? 1 : 0)) + 1; if (s.l[k] > 2) delete s.l[k];
   pintar();
@@ -248,18 +279,22 @@ $('bS').onclick = () => {
   $('dE').close(); if (s.fin || fallida()) return;
   const c = s.cur.slice(); vista = null;
   if (igual(c, g.code)) s.fin = 'g'; else { s.f.push(c); s.z = s.r.length; if (s.f.length > 2) s.fin = 'p'; }
+  if (guia) { aviso(''); todo(); if (s.fin) $('dG').showModal(); return; }
   if (s.fin) {
     const m = marca[g.nivel] ??= { j: 0, g: 0, m: 0, v: [] };
-    if (!m.v.includes(s.cod)) { m.v.push(s.cod); m.j++; if (s.fin === 'g') { m.g++; if (!s.p && (!m.m || hechas() < m.m)) m.m = hechas(); } poner('marcador', marca); }
+    if (!m.v.includes(s.cod)) { m.v.push(s.cod); m.j++; const z = marca.racha ??= { a: 0, m: 0 }; if (ganada()) { m.w = (m.w || 0) + 1; z.m = Math.max(z.m, ++z.a); } else z.a = 0; if (s.fin === 'g') { m.g++; if (!s.p && (!m.m || hechas() < m.m)) m.m = hechas(); } poner('marcador', marca); }
     aviso(''); todo(); final();
   } else { aviso(`${c.join(' ')} no es el código secreto.`); todo(); }
 };
 const pl = (n, a) => `${n} ${a}${n === 1 ? '' : 's'}`;
 function final() {
   const h = hechas(), q = pregs(), win = s.fin === 'g';
-  $('tF').textContent = win ? '¡Código descifrado!' : 'Sin intentos';
+  const o = meta(), gana = ganada(), ra = marca.racha?.a || 0;
+  $('tF').textContent = gana ? '¡Has ganado a la máquina!' : win ? '¡Código descifrado!' : 'Sin intentos';
   $('cF').innerHTML = gran(g.code);
-  $('pF').textContent = win ? (s.p ? 'Con ayuda de pistas.' : h < g.par.r || h === g.par.r && q <= g.par.q ? 'Has igualado o superado a la máquina.' : h === g.par.r ? 'Mismas rondas que la máquina, con más preguntas.' : 'La máquina necesitó menos rondas. ¿Lo intentas con otra?') : 'Este era el código. Las opciones verdaderas están marcadas en las fichas.';
+  $('pF').textContent = gana ? (ra > 1 ? `Llevas ${ra} victorias seguidas.` : 'Primera victoria de una nueva racha.') : !win ? 'Este era el código. Las opciones verdaderas están marcadas en las fichas.' :
+    s.p ? 'Con pistas no cuenta como victoria, pero el código es tuyo.' : h > o.r ? `Te ${h - o.r === 1 ? 'ha sobrado 1 ronda' : `han sobrado ${h - o.r} rondas`} para ganar a la máquina.` : 'Mismas rondas que la máquina, pero con más comprobaciones.';
+  if (o.r > g.par.r) $('pF').textContent += ' En nivel fácil, la máquina te da una ronda de ventaja.';
   $('rF').innerHTML = `<tr><th></th><th>Rondas</th><th>Preguntas</th><th>Pistas</th></tr><tr><th>Tú</th><td>${h}</td><td>${q}</td><td>${s.p}</td></tr><tr><th>La máquina</th><td>${g.par.r}</td><td>${g.par.q}</td><td>0</td></tr>`;
   $('bX').textContent = 'Copiar resultado'; $('dF').showModal();
 }
@@ -270,6 +305,7 @@ $('bX').onclick = async () => {
 $('bO').onclick = () => { $('dF').close(); abrir(g.nivel + '-' + nueva()); };
 
 $('bP').onclick = () => {
+  if (!s.p && !s.pa) { s.pa = 1; guardar(); return aviso('Si usas una pista, este reto no contará como victoria. Para verla, pulsa Pista otra vez.'); }
   const v = Motor.quedan(g, obs(), s.f), T = g.tubos.map((_, t) => t), nom = (t, l) => `<b>${ABC[t]}</b>, «${pinta(Motor.FAM[g.tubos[t]].leyes[l][0])}»`;
   const viva = (t, l) => v.some(x => x.ley[t] === l);
   const cada = f => { for (const t of T) for (let l = 0; l < Motor.FAM[g.tubos[t]].leyes.length; l++) if (f(t, l)) return [t, l]; };
@@ -287,7 +323,7 @@ $('niv').innerHTML = Object.entries(Motor.NIV).map(([k, n]) => `<button id="n${k
 $('niv').onclick = e => { const b = e.target.closest('button'); if (b) { $('dN').close(); abrir(b.dataset.n + '-' + nueva()); } };
 $('bN').onclick = () => {
   $('eC').textContent = ''; $('auto').checked = auto; $('ver').checked = ver;
-  $('mar').innerHTML = '<tr><th>Marcador</th><th>Jugadas</th><th>Resueltas</th><th>Mejor</th></tr>' + Object.entries(Motor.NIV).map(([k, n]) => { const m = marca[k]; return `<tr><th>${n.n}</th><td>${m?.j || 0}</td><td>${m?.g || 0}</td><td>${m?.m ? pl(m.m, 'ronda') : 'Sin marca'}</td></tr>`; }).join('');
+  $('mar').innerHTML = '<tr><th>Marcador</th><th>Resueltos</th><th>Victorias</th><th>Mejor</th></tr>' + Object.entries(Motor.NIV).map(([k, n]) => { const m = marca[k]; return `<tr><th>${n.n}</th><td>${m?.g || 0} de ${m?.j || 0}</td><td>${m?.w || 0}</td><td>${m?.m ? pl(m.m, 'ronda') : 'Sin marca'}</td></tr>`; }).join('') + `<tr><th>Racha</th><td colspan="3">${marca.racha?.a || 0} seguidas, récord ${marca.racha?.m || 0}</td></tr>`;
   $('dN').showModal();
 };
 $('bD').onclick = () => { $('dN').close(); if (s.cod !== hoy()) abrir(hoy()); };
@@ -296,6 +332,55 @@ $('auto').onchange = e => { auto = e.target.checked; poner('auto', auto); todo()
 $('ver').onchange = e => { ver = e.target.checked; poner('ver2', ver); todo(); };
 $('bC').onclick = () => $('dC').showModal();
 document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => b.closest('dialog').close());
+
+function ayuda(t) {
+  const f = g.tubos[t], F = Motor.FAM[f], e = Motor.ejemplos(f), op = l => `«${pinta(F.leyes[l][0])}»`;
+  $('tH').innerHTML = `${ABC[t]}. ${pinta(F.t)}`;
+  $('cH').innerHTML = `${F.nota ? `<p>${F.nota}</p>` : ''}<p>Hace <b>solo una</b> de estas preguntas a tu código (Luna, Ola, Rayo):</p><table class="ej"><tr><th>Pregunta</th><th>Daría ✓</th><th>Daría ✗</th></tr>${F.leyes.map((l, i) => `<tr><td>¿${pinta(l[0])}?</td><td>${e.leyes[i].si.join(' ')}</td><td>${e.leyes[i].no.join(' ')}</td></tr>`).join('')}</table>` +
+    (e.doble ? `<p><b>Cuidado:</b> un código puede cumplir varias opciones. ${e.doble.c.join(' ')} cumple ${e.doble.si.map(op).join(' y ')}. Si con él sale ✓, no sabrás cuál de ellas es la regla.</p>` : '<p>Ningún código cumple dos opciones a la vez, así que un ✓ te dice cuál es la regla.</p>') +
+    (e.nada ? `<p>Hay códigos que no cumplen ninguna, como ${e.nada.c.join(' ')}. Aquí siempre dan ✗ y no te sirven para preguntar.</p>` : '') + '<p>Estos ejemplos son generales: no son pistas de este reto.</p>';
+  $('dH').showModal();
+}
+
+/* Partida guiada. Cada paso: texto, elemento que se puede tocar y condición para avanzar.
+   Sin condición, avanza con «Siguiente». */
+const PASOS = [
+  ['Buscas un código secreto de tres valores. En la mesa hay tres tarjetas: 1 2 3. Al apilarlas, <b>un solo agujero</b> atraviesa las tres.', '#pila'],
+  ['Pon las tarjetas sobre la ficha <b>A</b>: toca su letra. La A solo hace una pregunta: «¿{L} es par?» o «¿{L} es impar?». No sabes cuál.', '#q0', () => s.r.length],
+  ['Sale <b>✓</b>. Tu {L} vale 1, que es impar. Si la A preguntara «¿es par?», habría salido ✗. <b>Toca «¿{L} es par?» para tacharla.</b>', '#l00', () => s.l['0-0'] === 1],
+  ['La {L} secreta es impar. Cuidado: eso <b>no</b> significa que sea 1. Puede ser 1, 3 o 5.', '#l01'],
+  ['Con las mismas tarjetas, prueba la ficha <b>B</b>. Mira cuánto suman {L} y {O}.', '#q1', () => s.r[0].a.some(x => x[0] === 1)],
+  ['Sale <b>✗</b>. Tu 1 + 2 = 3 es menos de 7, así que esa no es su pregunta. <b>Táchala.</b> Aún no sabes cuál de las otras dos es.', '#l10', () => s.l['1-0'] === 1],
+  ['Te queda una comprobación en esta ronda. Prueba la ficha <b>C</b>.', '#q2', () => s.r[0].a.some(x => x[0] === 2)],
+  ['Sale <b>✓</b>, y 1 2 3 siempre sube. <b>Toca dos veces «¿Siempre sube?»</b> para darla por segura.', '#l20', () => s.l['2-0'] === 2],
+  ['Falta la B: ¿suman 7 o más de 7? Con {L} impar y subiendo, si sumaran 7 valdrían 3 4 5 y 3 4 6. Pero <b>la solución siempre es única</b>, así que no puede ser. <b>Tacha «es 7».</b>', '#l11', () => s.l['1-1'] === 1],
+  ['Ya lo tienes: {L} impar, siempre sube, y {L} + {O} pasa de 7. Con {L} en 1 no se llega, y con 5 no queda sitio para subir dos veces. <b>Pon {L} en 3 y busca {O} y {R}.</b>', '#mano', () => igual(s.cur, g.code)],
+  ['3 + 5 = 8, y 3 5 6 siempre sube. Encaja todo. <b>Toca «Dar la solución» y confirma.</b>', '#bE', () => s.fin]
+];
+function pasoGuia() {
+  $('coach').hidden = !guia; document.body.classList.toggle('guia', !!guia);
+  if (!guia) return;
+  let nuevo = guia.visto !== guia.i;
+  while (PASOS[guia.i][2]?.() && guia.i < PASOS.length - 1) { guia.i++; nuevo = true; }
+  const [txt, foco, cond] = PASOS[guia.i], el = document.querySelector(foco);
+  guia.visto = guia.i; $('ct').innerHTML = pinta(txt); $('cs').hidden = !!cond;
+  el?.classList.add('foco');
+  if (nuevo) el?.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+}
+function guiar() {
+  document.querySelectorAll('dialog[open]').forEach(d => d.close());
+  guia = { i: 0, visto: -1, antes: guia ? guia.antes : s };
+  g = Motor.guiada(); s = { e: 2, cod: '', cur: [1, 2, 3], r: [], l: {}, n: {}, f: [], p: 0, fin: '' };
+  vista = null; tachar = false; aviso(''); todo();
+}
+function salirGuia(cod) { const a = guia.antes; guia = null; cod ? abrir(cod) : abrir(a.cod, a); scrollTo(0, 0); }
+// Durante la guía solo responde lo que toca en cada paso.
+document.addEventListener('click', e => { if (guia && !e.target.closest('#coach,dialog,' + PASOS[guia.i][1])) { e.preventDefault(); e.stopPropagation(); } }, true);
+$('cs').onclick = () => { guia.i++; todo(); };
+$('cx').onclick = () => salirGuia();
+$('bG').onclick = guiar;
+$('bF').onclick = () => { $('dG').close(); salirGuia('F-' + nueva()); };
+$('dG').oncancel = () => salirGuia();
 
 const arranca = d => {
   const st = d?.s || leer('partida', null);
