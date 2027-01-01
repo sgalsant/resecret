@@ -1,7 +1,7 @@
 // Permite jugar sin conexión. Con red se usa siempre la versión publicada; sin ella, la última guardada.
 // El prefijo evita tocar cachés de otras aplicaciones del mismo dominio.
-const PREFIJO = 'resecret-', CACHE = PREFIJO + '1';
-const ARCHIVOS = ['./', 'index.html', 'motor.js', 'manifest.webmanifest', 'externo/qrcode.js', 'externo/rubik.woff2', 'iconos/icono-180.png', 'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/icono-mascara-512.png'];
+const PREFIJO = 'resecret-', CACHE = PREFIJO + '2';
+const ARCHIVOS = ['./', 'index.html', 'motor.js', 'progreso.js', 'manifest.webmanifest', 'externo/qrcode.js', 'externo/rubik.woff2', 'iconos/icono-180.png', 'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/icono-mascara-512.png'];
 
 self.addEventListener('install', e => e.waitUntil(
   caches.open(CACHE).then(c => c.addAll(ARCHIVOS.map(a => new Request(a, { cache: 'reload' })))).then(() => self.skipWaiting())));

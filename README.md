@@ -14,6 +14,8 @@ Las reglas de todas las fichas juntas dejan un único código, y ninguna ficha s
 
 ## Qué incluye
 
+- El camino: 24 retos de dificultad creciente, algunos con reglas especiales, que tejen un tapiz. Cada uno da hasta tres estrellas.
+- Logros y calendario semanal del reto de hoy.
 - Tres niveles: fácil (4 fichas), media (5) y difícil (6).
 - 52 familias de fichas en seis categorías: valor, orden, sumas, recuentos, pasos y relaciones. En un reto no se repite categoría.
 - Reto del día y códigos como `M-K7P2Q`, para que varias personas jueguen el mismo reto.
@@ -38,6 +40,7 @@ También puedes descargar el repositorio y abrir `index.html`. No hay que compil
 - `sw.js` y `manifest.webmanifest`: instalación y juego sin conexión. Si añades un archivo que use la página, inclúyelo en la lista de `sw.js`.
 - `iconos/`: iconos de la aplicación.
 - `externo/`: componentes de terceros con su propia licencia: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4, de Kazuhiko Arase (MIT), y la letra [Rubik](https://github.com/googlefonts/rubik) (SIL Open Font License, en `rubik-OFL.txt`).
+- `progreso.js`: camino, estrellas, días y logros.
 - `tests/`: pruebas del motor. Se ejecutan con `node --test tests/*.test.js` (Node 18 o posterior).
 
 ## Origen
