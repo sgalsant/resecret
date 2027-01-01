@@ -99,3 +99,10 @@ test('días seguidos: cruza de año y aguanta hasta jugar hoy', () => {
   assert.equal(P.seguidos(d, new Date(2027, 0, 1)), 3);
   assert.equal(P.seguidos(d, new Date(2027, 0, 3)), 0);
 });
+
+test('sala: hay una foto por cada estado, cuatro cámaras y todo se guarda sin conexión', () => {
+  const fs = require('node:fs'), path = require('node:path'), raiz = path.join(__dirname, '..'), sw = fs.readFileSync(path.join(raiz, 'sw.js'), 'utf8');
+  assert.equal(P.ACCESOS.length, P.RUTA.length);
+  const SALA = eval(/const SALA = (\[.*\]);/.exec(sw)[1]);
+  assert.deepEqual([...SALA].sort(), fs.readdirSync(path.join(raiz, 'sala')).map(f => 'sala/' + f).sort());
+});

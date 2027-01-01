@@ -1,25 +1,28 @@
 # Resecret
 
-Juego de deducción lógica para una persona, en español y para el navegador. Hay que descubrir un código secreto de tres valores del 1 al 6 usando tarjetas perforadas.
+Juego de deducción lógica para una persona, en español y para el navegador. Has recibido una misión: entrar en el sistema. Cada acceso está protegido por un código secreto de tres valores del 1 al 6, que se descubre con tarjetas de acceso perforadas.
+
+![Sala de control con todos los accesos abiertos](sala/24.webp)
 
 ## Cómo se juega
 
-1. Elige tres tarjetas, una de cada color: Luna, Ola y Rayo. Al apilarlas, un solo agujero atraviesa las tres.
-2. Ponlas sobre una ficha tocando su letra. Por el agujero verás ✓ si tu código cumple la regla de esa ficha o ✗ si no la cumple.
-3. Cada ficha muestra varias preguntas de sí o no, pero solo comprueba una de ellas. Averigua cuál.
+1. Elige tres tarjetas de acceso, una de cada color: Luna, Ola y Rayo. Al apilarlas, un solo agujero atraviesa las tres.
+2. Envíalas a un comando tocando su letra. Por el agujero verás ✓ si tu código cumple la regla de ese comando o ✗ si no la cumple.
+3. Cada comando muestra varias preguntas de sí o no, pero solo comprueba una de ellas. Averigua cuál.
 4. Con las mismas tarjetas puedes hacer hasta tres comprobaciones por ronda.
 5. Da la solución cuando la tengas. Dispones de tres intentos.
 
-Las reglas de todas las fichas juntas dejan un único código, y ninguna ficha sobra.
+Las reglas de todos los comandos juntas dejan un único código, y ningún comando sobra.
 
 ## Qué incluye
 
-- El camino: 24 retos de dificultad creciente, algunos con reglas especiales, que tejen un tapiz. Cada uno da hasta tres estrellas.
+- La misión: 24 retos de dificultad creciente en cuatro niveles (Perímetro, Servidores, Vigilancia y Mando), algunos con reglas especiales. Cada uno enciende una parte de la sala de control y da hasta tres estrellas.
+- Cuatro cámaras de vigilancia con escenas en movimiento, que se abren con los retos 13 a 16.
 - Logros y calendario semanal del reto de hoy.
-- Tres niveles: fácil (4 fichas), media (5) y difícil (6).
-- 52 familias de fichas en seis categorías: valor, orden, sumas, recuentos, pasos y relaciones. En un reto no se repite categoría.
+- Tres niveles: fácil (4 comandos), media (5) y difícil (6).
+- 52 familias de comandos en seis categorías: valor, orden, sumas, recuentos, pasos y relaciones. En un reto no se repite categoría.
 - Reto del día y códigos como `M-K7P2Q`, para que varias personas jueguen el mismo reto.
-- Partida guiada para aprender y ayuda con ejemplos en cada ficha.
+- Partida guiada para aprender y ayuda con ejemplos en cada comando.
 - Un rival: ganas si igualas o mejoras a la máquina sin pistas. Cuenta la racha de victorias.
 - Pistas razonadas y notas.
 - La partida y el marcador se guardan solo en el navegador.
@@ -36,13 +39,14 @@ También puedes descargar el repositorio y abrir `index.html`. No hay que compil
 ## Archivos
 
 - `index.html`: interfaz.
-- `motor.js`: fichas, generador de retos, pistas y rival automático.
+- `motor.js`: comandos, generador de retos, pistas y rival automático.
 - `sw.js` y `manifest.webmanifest`: instalación y juego sin conexión. Si añades un archivo que use la página, inclúyelo en la lista de `sw.js`.
 - `iconos/`: iconos de la aplicación.
 - `externo/`: componentes de terceros con su propia licencia: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4, de Kazuhiko Arase (MIT), y la letra [Rubik](https://github.com/googlefonts/rubik) (SIL Open Font License, en `rubik-OFL.txt`).
-- `progreso.js`: camino, estrellas, días y logros.
+- `progreso.js`: misión, estrellas, días y logros.
+- `sala.js` y `sala/`: sala de control y cámaras. Las imágenes y los vídeos son modelos 3D propios, calculados con Blender. El mapamundi usa datos de [Natural Earth](https://www.naturalearthdata.com/) (dominio público).
 - `tests/`: pruebas del motor. Se ejecutan con `node --test tests/*.test.js` (Node 18 o posterior).
 
 ## Origen
 
-Resecret es un juego original, con reglas de fichas, símbolos, diseño y generador propios. Pertenece al género de los juegos de deducción con tarjetas perforadas, que popularizó el juego de mesa *Turing Machine*. No está relacionado con sus autores ni con su editorial, y no utiliza sus materiales.
+Resecret es un juego original, con reglas, símbolos, ambientación, diseño y generador propios. Pertenece al género de los juegos de deducción con tarjetas perforadas, que popularizó el juego de mesa *Turing Machine*. No está relacionado con sus autores ni con su editorial, y no utiliza sus materiales.

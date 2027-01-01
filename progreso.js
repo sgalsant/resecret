@@ -1,7 +1,12 @@
-// Progreso de Resecret: camino de retos, estrellas, días jugados y logros. Sin dependencias del navegador.
+// Progreso de Resecret: misión de 24 retos, estrellas, días jugados y logros. Sin dependencias del navegador.
 const Progreso = (() => {
   // 24 retos de dificultad creciente. Regla: 'uno' = un solo intento; 'max' = comprobaciones contadas.
-  const CAPITULOS = ['Primeros hilos', 'La trama', 'El dibujo', 'Mano maestra'];
+  const CAPITULOS = ['Perímetro', 'Servidores', 'Vigilancia', 'Mando'];
+  // Lo que abre cada reto en la sala de control, en el mismo orden que RUTA.
+  const ACCESOS = ['Luces de emergencia', 'Corriente', 'Ventilación', 'Balizas del suelo', 'Consola de guardia', 'Consola de registro',
+    'Servidor de correo', 'Servidor de identidades', 'Servidor de copias', 'Servidor de archivos', 'Servidor de planos', 'Servidor de claves',
+    'Cámara del pasillo', 'Cámara del garaje', 'Cámara del muelle', 'Cámara del almacén', 'Radar', 'Satélite',
+    'Comunicaciones', 'Sensores', 'Mesa táctica', 'Puesto de mando', 'Pantalla principal', 'Control total'];
   const RUTA = [
     ['F-H027'], ['F-H026'], ['F-H237'], ['F-H001'], ['F-H063'], ['F-H103', 'uno'],
     ['F-H102'], ['F-H029'], ['F-H069'], ['F-H090', 'max'], ['M-H035'], ['M-H078', 'uno'],
@@ -28,18 +33,18 @@ const Progreso = (() => {
 
   // Logros: [id, nombre, qué hay que hacer, condición(partida, marca), avance opcional]
   const LOGROS = [
-    ['primero', 'Primer hilo', 'Descifra un código.', p => p.ganado],
+    ['primero', 'Primer acceso', 'Descifra un código.', p => p.ganado],
     ['maquina', 'Mejor que la máquina', 'Gana a la máquina.', p => p.victoria],
     ['tino', 'Sin dudar', 'Descifra un reto medio o difícil al primer intento y sin pistas.', p => p.ganado && !p.fallos && !p.pistas && p.nivel !== 'F'],
     ['apurado', 'Por los pelos', 'Descifra un código en tu tercer intento.', p => p.ganado && p.fallos === 2],
-    ['ahorro', 'Pocas puntadas', 'Gana un reto medio o difícil con 5 comprobaciones o menos.', p => p.victoria && p.nivel !== 'F' && p.comprobaciones <= 5],
-    ['cumbre', 'Mano firme', 'Gana a la máquina en nivel difícil.', p => p.victoria && p.nivel === 'D'],
+    ['ahorro', 'Sin dejar rastro', 'Gana un reto medio o difícil con 5 comprobaciones o menos.', p => p.victoria && p.nivel !== 'F' && p.comprobaciones <= 5],
+    ['cumbre', 'Nervios de acero', 'Gana a la máquina en nivel difícil.', p => p.victoria && p.nivel === 'D'],
     ['racha3', 'Tres de tres', 'Gana 3 veces seguidas.', (p, m) => (m.racha?.m || 0) >= 3, m => [m.racha?.m || 0, 3]],
     ['racha7', 'Imparable', 'Gana 7 veces seguidas.', (p, m) => (m.racha?.m || 0) >= 7, m => [m.racha?.m || 0, 7]],
     ['dias5', 'Costumbre', 'Resuelve el reto de hoy 5 días, seguidos o no.', (p, m) => Object.keys(m.dias || {}).length >= 5, m => [Object.keys(m.dias || {}).length, 5]],
-    ['fichas', 'Coleccionista', 'Resuelve retos con 30 fichas distintas.', (p, m) => (m.fam || []).length >= 30, m => [(m.fam || []).length, 30]],
-    ['medio', 'Medio tapiz', 'Teje 12 piezas del camino.', (p, m) => hechos(m.ruta || {}) >= 12, m => [hechos(m.ruta || {}), 12]],
-    ['tapiz', 'Tapiz completo', 'Teje las 24 piezas del camino.', (p, m) => hechos(m.ruta || {}) >= 24, m => [hechos(m.ruta || {}), 24]]
+    ['fichas', 'Experiencia', 'Resuelve retos con 30 comandos distintos.', (p, m) => (m.fam || []).length >= 30, m => [(m.fam || []).length, 30]],
+    ['medio', 'Media sala', 'Abre 12 accesos de la misión.', (p, m) => hechos(m.ruta || {}) >= 12, m => [hechos(m.ruta || {}), 12]],
+    ['tapiz', 'Control total', 'Abre los 24 accesos de la misión.', (p, m) => hechos(m.ruta || {}) >= 24, m => [hechos(m.ruta || {}), 24]]
   ].map(([id, n, d, si, av]) => ({ id, n, d, si, av }));
 
   /* Apunta el final de una partida en la marca y devuelve { estrellas, nuevos, primera }.
@@ -53,6 +58,6 @@ const Progreso = (() => {
     ya.push(...nuevos.map(l => l.id));
     return { estrellas: e, nuevos, primera };
   }
-  return { CAPITULOS, RUTA, LOGROS, codigo, estrellas, abierto, hechos, suma, siguiente, clave, dia, seguidos, apuntar };
+  return { CAPITULOS, ACCESOS, RUTA, LOGROS, codigo, estrellas, abierto, hechos, suma, siguiente, clave, dia, seguidos, apuntar };
 })();
 if (typeof module !== 'undefined') module.exports = Progreso;
