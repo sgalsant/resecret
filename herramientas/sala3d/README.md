@@ -32,15 +32,15 @@ El resultado queda en `salida/`. Revísalo y copia los archivos `.webp`, `.webm`
 | `personas.py` | Cuerpo, ropa, postura y forma de andar |
 | `camaras.py` | Quién aparece en cada cámara y qué hace |
 | `montaje.py` | Une los fotogramas en vídeos |
-| `sala.py` | La sala de control y sus 24 luces |
-| `revela.py` | Suma las luces abiertas y da el acabado de cada foto |
+| `sala.py` | La sala de control y sus luces |
+| `revela.py` | Suma las luces de cada nivel (`f`, `m` y `d`) y da el acabado de cada foto. El juego apila las tres |
 | `base.py` | Piezas comunes |
 
 ## Cambios habituales
 
 - **Otra acción o persona en una cámara:** función `escena` de `camaras.py`. Para que el vídeo enlace sin salto, cada persona debe entrar y salir del plano, o repetir su gesto un número entero de veces en 10 segundos.
 - **Acercar o mover una cámara:** la línea `cam[0]=` de `camaras.py` (posición, punto al que mira y zoom).
-- **Más o menos luz en un acceso:** su apartado en `sala.py`, numerado del 1 al 24.
+- **Más o menos luz en un acceso:** su apartado en `sala.py`, numerado del 1 al 24 (1 a 6, fácil; 7 a 18, medio; 19 a 23, difícil; 24, sala completa).
 - **Si mueves los monitores o la cámara de la sala:** copia las medidas de `salida/monitores.txt` a `MONITOR`, en `sala.js`, y revisa allí `ZONAS`.
 
 El mapamundi usa datos de Natural Earth (dominio público), a través del paquete `world-atlas`.

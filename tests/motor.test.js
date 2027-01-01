@@ -66,30 +66,66 @@ test('sin conexión: existen todos los archivos que se guardan y los iconos del 
   for (const [, a] of html.matchAll(/<(?:script|link)[^>]*(?:src|href)="([^"]+)"/g)) assert.ok(lista.includes(a), 'falta en sw.js: ' + a);
 });
 
-test('camino: retos distintos, variantes jugables y comprobaciones suficientes', () => {
-  assert.equal(P.RUTA.length, 24);
-  assert.equal(new Set(P.RUTA.map(r => r.cod)).size, 24);
-  P.RUTA.forEach((r, i) => [0, 1, 2].forEach(n => {
-    const cod = P.codigo(i, n), g = Motor.crear(cod[0], cod.slice(2));
-    assert.match(cod, /^[FMD]-[A-Z0-9]{3,10}$/);
-    if (r.regla === 'max') assert.ok(Motor.suficientes(g) >= g.par.q);
-  }));
+const H = 3600e3, gana = (m, nivel, ahora, x = {}) => P.premiar(m, { nivel, pistas: 0, repetido: false, ahora, ...x });
+
+test('recompensas: según el nivel, en orden y bajando cuando se agotan', () => {
+  const m = {}; let t = 0; const da = n => gana(m, n, t += 6 * H);
+  assert.deepEqual([0, 1, 2, 3, 4].map(() => da('D').i), [18, 19, 20, 21, 22]);
+  assert.equal(da('D').i, 6);
+  for (let i = 0; i < 6; i++) assert.equal(da('F').i, i);
+  assert.deepEqual(da('F'), { no: 'nivel' });
+  for (let i = 7; i < 18; i++) assert.equal(da('M').i, i);
+  assert.equal(P.hechos(m), P.TOTAL); assert.ok(P.tiene(P.sala(m), P.TOTAL));
+  assert.deepEqual(da('D'), { no: 'todo' });
 });
 
-test('estrellas, desbloqueo y logros', () => {
-  const m = {}, base = { ganado: true, victoria: true, pistas: 0, fallos: 0, rondas: 2, meta: 2, comprobaciones: 4, nivel: 'M', fichas: [1, 2], ruta: 0, hoy: '' };
+test('recompensas: una cada 6 horas, y en la espera solo la cambia otra de mayor nivel', () => {
+  const m = {};
+  assert.equal(gana(m, 'F', 1000).i, 0);
+  assert.equal(P.mejora(m), 1);
+  assert.deepEqual(gana(m, 'F', 1000 + H), { no: 'espera' });
+  const a = gana(m, 'M', 1000 + 2 * H); assert.equal(a.i, 6); assert.equal(a.quita, 0); assert.deepEqual(P.sala(m), [0, 1, 0]);
+  assert.deepEqual(gana(m, 'M', 1000 + 3 * H), { no: 'espera' });
+  const b = gana(m, 'D', 1000 + 4 * H); assert.equal(b.i, 18); assert.equal(b.quita, 6); assert.deepEqual(P.sala(m), [0, 0, 1]);
+  assert.equal(P.mejora(m), -1);
+  assert.equal(P.espera(m, 1000 + 4 * H), 2 * H); // la espera cuenta desde la primera
+  assert.equal(P.espera(m, 1000 + 6 * H), 0);
+  const c = gana(m, 'F', 1000 + 6 * H); assert.equal(c.i, 0); assert.equal(c.quita, undefined); assert.deepEqual(P.sala(m), [1, 0, 1]);
+});
+
+test('recompensas: en la espera no se cambia por otra del mismo nivel aunque el reto sea mayor', () => {
+  const m = { sala: [0, 0, 5] };
+  assert.equal(gana(m, 'M', 0).i, 6);
+  assert.deepEqual(gana(m, 'D', H), { no: 'espera' });
+  assert.deepEqual(P.sala(m), [0, 1, 5]);
+});
+
+test('recompensas: cada pista baja un nivel y los retos repetidos no cuentan', () => {
+  const con = (n, pistas) => gana({}, n, 0, { pistas }).i ?? 'no';
+  assert.deepEqual([0, 1, 2, 3].map(p => con('D', p)), [18, 6, 0, 'no']);
+  assert.deepEqual([0, 1, 2].map(p => con('M', p)), [6, 0, 'no']);
+  assert.deepEqual([0, 1].map(p => con('F', p)), [0, 'no']);
+  assert.deepEqual(gana({}, 'D', 0, { repetido: true }), { no: 'repetido' });
+});
+
+test('se conservan los accesos de la versión anterior y el reloj atrasado no bloquea', () => {
+  const ruta = {}; for (let i = 0; i < 20; i++) ruta[i] = { e: 1, n: 1 }; ruta[20] = { e: 0, n: 2 };
+  assert.deepEqual(P.sala({ ruta }), [6, 12, 2]);
+  assert.deepEqual(P.sala({}), [0, 0, 0]);
+  assert.equal(P.espera({ turno: { t: 5 * H, k: 0 } }, H), 0);
+});
+
+test('estrellas y logros', () => {
+  const m = {}, base = { ganado: true, victoria: true, pistas: 0, fallos: 0, rondas: 2, meta: 2, comprobaciones: 4, nivel: 'M', fichas: [1, 2], hoy: '', repetido: false, ahora: 0 };
   assert.equal(P.estrellas({ ...base, ganado: false }), 0);
   assert.equal(P.estrellas({ ...base, pistas: 1, victoria: false }), 1);
   assert.equal(P.estrellas({ ...base, victoria: false, rondas: 3 }), 2);
   assert.equal(P.estrellas({ ...base, victoria: false, rondas: 4 }), 1);
-  assert.ok(!P.abierto({}, 1));
   const a = P.apuntar(m, base);
-  assert.equal(a.estrellas, 3);
+  assert.equal(a.estrellas, 3); assert.equal(a.premio.i, 6);
   assert.ok(a.nuevos.some(l => l.id === 'primero'));
-  assert.ok(P.abierto(m.ruta, 1) && !P.abierto(m.ruta, 2));
   const b = P.apuntar(m, { ...base, ganado: false, victoria: false });
-  assert.equal(b.nuevos.length, 0);
-  assert.deepEqual(m.ruta[0], { e: 3, n: 2 });
+  assert.equal(b.nuevos.length, 0); assert.equal(b.premio, null);
 });
 
 test('días seguidos: cruza de año y aguanta hasta jugar hoy', () => {
@@ -100,9 +136,9 @@ test('días seguidos: cruza de año y aguanta hasta jugar hoy', () => {
   assert.equal(P.seguidos(d, new Date(2027, 0, 3)), 0);
 });
 
-test('sala: hay una foto por cada estado, cuatro cámaras y todo se guarda sin conexión', () => {
+test('sala: una foto por nivel y cantidad, cuatro cámaras y todo se guarda sin conexión', () => {
   const fs = require('node:fs'), path = require('node:path'), raiz = path.join(__dirname, '..'), sw = fs.readFileSync(path.join(raiz, 'sw.js'), 'utf8');
-  assert.equal(P.ACCESOS.length, P.RUTA.length);
+  assert.equal(P.ACCESOS.length, P.GRUPOS.reduce((n, g) => n + g.hay, 0));
   const SALA = eval(/const SALA = (\[.*\]);/.exec(sw)[1]);
   assert.deepEqual([...SALA].sort(), fs.readdirSync(path.join(raiz, 'sala')).map(f => 'sala/' + f).sort());
 });

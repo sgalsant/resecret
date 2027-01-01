@@ -1,9 +1,9 @@
 // Permite jugar sin conexión. Con red se usa siempre la versión publicada; sin ella, la última guardada.
 // El prefijo evita tocar cachés de otras aplicaciones del mismo dominio.
-const PREFIJO = 'resecret-', CACHE = PREFIJO + '3';
+const PREFIJO = 'resecret-', CACHE = PREFIJO + '4';
 const ARCHIVOS = ['./', 'index.html', 'motor.js', 'progreso.js', 'sala.js', 'manifest.webmanifest', 'externo/qrcode.js', 'externo/rubik.woff2', 'iconos/icono-180.png', 'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/icono-mascara-512.png'];
 // Fotos y cámaras de la sala (unos 3 MB). Se guardan después: si falla alguna, el juego se instala igual.
-const SALA = [...Array.from({ length: 25 }, (_, i) => `sala/${String(i).padStart(2, '0')}.webp`), ...[1, 2, 3, 4].flatMap(i => [`sala/cam${i}.webp`, `sala/cam${i}.webm`, `sala/cam${i}.mp4`])];
+const SALA = ['sala/final.webp', ...[['f', 0, 6], ['m', 1, 12], ['d', 1, 5]].flatMap(([c, a, b]) => Array.from({ length: b - a + 1 }, (_, i) => `sala/${c}${a + i}.webp`)), ...[1, 2, 3, 4].flatMap(i => [`sala/cam${i}.webp`, `sala/cam${i}.webm`, `sala/cam${i}.mp4`])];
 
 self.addEventListener('install', e => {
   const c = caches.open(CACHE);

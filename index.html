@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Resecret</title>
-<meta name="claude:search" content="Juego de deducción lógica para una persona, en español, con ambientación de misión secreta. Con tarjetas de acceso perforadas se interrogan comandos que responden sí o no hasta descifrar un código de tres cifras. Cada uno de los 24 retos ilumina una sala de control realista con servidores, radar y cámaras de vigilancia en movimiento. Tres niveles, reto del día, estrellas, logros, pistas y partida guiada.">
+<meta name="claude:search" content="Juego de deducción lógica para una persona, en español, con ambientación de misión secreta. Con tarjetas de acceso perforadas se interrogan comandos que responden sí o no hasta descifrar un código de tres cifras. Cada reto resuelto abre un acceso y va iluminando una sala de control realista con servidores, radar y cámaras de vigilancia en movimiento; la dificultad decide la recompensa. Tres niveles, reto del día, estrellas, logros, pistas y entrenamiento.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1316">
 <link rel="manifest" href="manifest.webmanifest">
@@ -21,17 +21,17 @@ h1{font-size:30px;line-height:1.05;font-weight:800;margin:0}
 header p{margin:0;flex:1 1 120px}
 nav{display:flex;gap:8px}nav button{background:var(--gris);color:#fff}nav svg{display:block}
 .grande{width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:var(--cian);color:#fff;padding:12px;margin-bottom:10px;border-radius:6px 20px 6px 6px}.grande b{display:block;font-size:19px}.grande small{display:block;font-weight:500;font-size:15px;line-height:1.3}
-.grande img{width:92px;height:72px;object-fit:cover;object-position:50% 60%;flex:none;border-radius:8px;background:#000}.grande>span{flex:1}.grande.hoy{background:var(--luna);color:var(--osc);flex-wrap:wrap}.grande.hoy>span:first-child{flex:1 1 170px}
+.grande .sala{--y:60%;width:92px;height:72px;aspect-ratio:auto;flex:none;border-radius:8px;margin:0}.grande>span{flex:1}.grande.hoy{background:var(--luna);color:var(--osc);flex-wrap:wrap}.grande.hoy>span:first-child{flex:1 1 170px}
 .sem{display:flex;gap:4px;flex:0 0 auto!important}.sem i{display:grid;place-items:center;width:26px;height:34px;border-radius:5px;background:#fff8;font-style:normal;font-size:13px;font-weight:700;line-height:1.1;text-align:center}.sem .h{background:var(--osc);color:#fff}.sem .u{outline:2px solid var(--osc)}
 details{margin-top:12px;border-top:2px solid var(--gris)}summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}summary::before{content:"+";width:22px;font-size:22px}details[open] summary::before{content:"–"}
-.ruta{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-bottom:6px}.ruta button{padding:5px 0 4px;min-height:52px;background:var(--gris);border-radius:8px;font-size:18px;line-height:1.15;color:var(--ink)}.ruta small{display:block;font-size:13px;font-weight:700;letter-spacing:-1px}
-.ruta .ya{background:var(--cian)}.ruta .ya small{color:var(--luna)}.ruta .aqui{background:var(--luna);color:var(--osc)}.ruta button:disabled{opacity:.55}
-.sala{position:relative;aspect-ratio:9/10;overflow:hidden;border-radius:10px;background:#000;cursor:pointer;margin-bottom:10px}.sala img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.sala img{object-position:50% var(--y,50%)}.sala .sobre{opacity:0}.sala .sobre.nuevo{opacity:1;animation:prende 1.1s}
+.acc{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.acc li{padding:6px 10px;border-radius:4px 12px 4px 4px;background:var(--gris);color:var(--soft);font-size:15px;line-height:1.25;margin:0}.acc .ya{background:var(--cian);color:#fff}.acc .aqui{box-shadow:inset 0 0 0 2px var(--luna);color:#fff}
+.sala{position:relative;aspect-ratio:9/10;overflow:hidden;border-radius:10px;background:#000;cursor:pointer;margin-bottom:10px}.sala img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.sala img{object-position:50% var(--y,50%)}.luz{position:absolute;inset:0;isolation:isolate;background:#000}.luz img+img{mix-blend-mode:screen}.sala .sobre{opacity:0}.sala .sobre.nuevo{opacity:1;animation:prende 1.1s}
 @keyframes prende{0%{opacity:0}8%{opacity:.9}14%,30%{opacity:.1}38%{opacity:1}46%{opacity:.35}60%,100%{opacity:1}}
 .mo{position:absolute;pointer-events:none;border-radius:2px}#sF{aspect-ratio:3/2;cursor:default}
 .cams{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cams button{position:relative;padding:0;min-height:0;aspect-ratio:560/396;background:#05080a;border-radius:8px;overflow:hidden;color:#eef3f6;border:2px solid var(--gris)}.cams button:disabled{opacity:1}.cams .on{border-color:var(--ola)}
 .cams video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cams span{position:absolute;left:0;right:0;bottom:0;padding:4px 8px;background:#05080ac9;font-size:15px;text-align:left}.cams button:disabled::before{content:"Sin señal";position:absolute;inset:0 0 28px;display:grid;place-items:center;color:#8c99a1}
 dialog h2:focus{outline:0}.pie{position:sticky;bottom:-20px;margin:0 -20px -20px;padding:12px 20px 20px;background:var(--pap)}@media(max-width:899px){.pdos>div+div{margin-top:20px}}
+#rF{font-size:15px}#rF th,#rF td{padding:6px 2px}
 #dV{width:min(920px,100vw - 16px);padding:10px;border-radius:14px}#dV .fila button{flex-basis:90px}
 .tele{position:relative;aspect-ratio:560/396;max-height:calc(100dvh - 110px);margin:auto;background:#000;border-radius:8px;overflow:hidden}.tele canvas{position:absolute;inset:0;width:100%;height:100%}#ru{mix-blend-mode:overlay;opacity:.2}.tele::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 2px,#0003 2px 4px),radial-gradient(#0000 55%,#000a)}
 .tele p{position:absolute;z-index:1;left:12px;right:12px;margin:0;display:flex;justify-content:space-between;font-weight:700;font-size:clamp(14px,2.6vw,20px);text-shadow:0 1px 3px #000;font-variant-numeric:tabular-nums}.ro{top:8px}.ho{bottom:8px}.rec::before{content:"";display:inline-block;width:.7em;height:.7em;border-radius:50%;background:#ff4b36;margin-right:6px;animation:rec 1.4s steps(2) infinite}@keyframes rec{50%{opacity:.2}}
@@ -101,7 +101,7 @@ dialog::backdrop{background:#000b}
 dialog h2{font-size:26px;line-height:1.1;font-weight:800;margin:0 0 10px}dialog p{margin:0 0 12px}dialog ol{padding-left:22px;margin:0 0 12px}dialog li{margin-bottom:7px}
 [hidden]{display:none!important}.log td.f{font-weight:700;background:#4a211b;border-radius:0 0 12px 12px}
 dialog :focus-visible{box-shadow:none}a{color:var(--ola)}
-.niv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.niv button{background:var(--cian);color:#fff;padding:10px 4px}.niv small{display:block;font-weight:500;font-size:14px}
+.niv{display:grid;gap:8px}.niv button{display:flex;gap:4px 12px;justify-content:space-between;align-items:center;flex-wrap:wrap;text-align:left;background:var(--cian);color:#fff;padding:10px 12px;border-radius:4px 14px 4px 4px}.niv b{font-size:19px}.niv small{font-weight:500;font-size:15px}.niv span{flex:1 1 100%;font-weight:500;font-size:15px;line-height:1.3}.turno{background:var(--osc);border-radius:8px;padding:9px 12px}
 input[type=text]{flex:2 1 150px;height:44px;border:2px solid var(--soft);border-radius:10px;padding:0 12px;background:var(--osc);text-transform:uppercase}
 label.ch{display:flex;gap:10px;align-items:center;min-height:44px}label.ch input{width:22px;height:22px;flex:none;accent-color:var(--luna)}
 .gran{font-size:50px;font-weight:800;display:flex;gap:24px;justify-content:center;margin:4px 0 12px;line-height:1.1}.gran span{display:flex;gap:8px;align-items:center}.gran .ic{width:.62em;height:.62em}
@@ -114,7 +114,7 @@ label.ch{display:flex;gap:10px;align-items:center;min-height:44px}label.ch input
 <symbol id="O" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" d="M2 7q4-5 8 0t8 0M2 14q4-5 8 0t8 0"/></symbol>
 <symbol id="R" viewBox="0 0 20 20"><path fill="currentColor" d="M12.500 0 3 11.500h5.500L6.500 20 17 7.500h-6z"/></symbol>
 </defs></svg>
-<header><h1>Resecret</h1><p id="sub"></p><nav><button id="bN">Partida</button><button id="bP">Pista</button><button id="bC">Reglas</button><button id="bQ" aria-label="Compartir e instalar"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2z"/><path fill="currentColor" d="M11 11h3v3h-3zM15 15h4v4h-4zM16 11h3v2h-3zM11 16h2v3h-2zM4 4h2v2H4zM14 4h2v2h-2zM4 14h2v2H4z"/></svg></button></nav></header>
+<header><h1>Resecret</h1><p id="sub"></p><nav><button id="bN">Misión</button><button id="bP">Pista</button><button id="bC">Reglas</button><button id="bQ" aria-label="Compartir e instalar"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2z"/><path fill="currentColor" d="M11 11h3v3h-3zM15 15h4v4h-4zM16 11h3v2h-3zM11 16h2v3h-2zM4 4h2v2H4zM14 4h2v2h-2zM4 14h2v2H4z"/></svg></button></nav></header>
 <main>
 <section class="mesa" aria-label="Mesa">
 <svg class="pila" id="pila" viewBox="0 0 396 296" role="img"></svg>
@@ -126,10 +126,11 @@ label.ch{display:flex;gap:10px;align-items:center;min-height:44px}label.ch input
 </section>
 <section aria-label="Comandos"><p id="av" hidden role="status"><span id="avt"></span><button class="sec" id="avx">Cerrar</button></p><div class="fichas" id="cas"></div></section>
 </main>
-<dialog id="dN" aria-labelledby="tN"><h2 id="tN">¿A qué jugamos?</h2>
-<button class="grande" id="bV"><img id="mini" alt="" width="1080" height="1200"><span><b id="v1"></b><small id="v2"></small></span></button>
-<button class="grande hoy" id="bD"><span><b id="y1"></b><small id="y2"></small></span><span class="sem" id="sem" aria-hidden="true"></span></button>
-<h3>Partida libre</h3><div class="niv" id="niv"></div>
+<dialog id="dN" aria-labelledby="tN"><h2 id="tN">Tu misión</h2>
+<button class="grande" id="bV"><span class="sala" id="mini"></span><span><b>Sala de control</b><small id="v2"></small></span></button>
+<p class="turno" id="tu"></p>
+<h3 style="border:0;padding:0;margin-top:0">Siguiente reto</h3><div class="niv" id="niv"></div>
+<button class="grande hoy" id="bD" style="margin:8px 0 0"><span><b id="y1"></b><small id="y2"></small></span><span class="sem" id="sem" aria-hidden="true"></span></button>
 <form class="fila" id="fC"><input type="text" id="cod" aria-label="Código de reto" placeholder="Reto, p. ej. M-K7P2Q" autocomplete="off" maxlength="14"><button class="sec">Abrir reto</button></form>
 <p id="eC" role="alert" style="color:#ffb3a5;margin:6px 0"></p>
 <div class="fila" style="margin-top:4px"><button class="sec" id="bL"></button></div>
@@ -144,15 +145,15 @@ label.ch{display:flex;gap:10px;align-items:center;min-height:44px}label.ch input
 <li><b>Deduce.</b> Cada comando muestra varias preguntas de sí o no, pero solo comprueba una: esa es su regla. Toca una opción para tacharla, otra vez para darla por segura y otra para limpiarla.</li>
 <li><b>Da la solución</b> cuando la tengas. Dispones de tres intentos.</li></ol>
 <p>Con las mismas tarjetas puedes hacer hasta tres comprobaciones. Si cambias alguna o haces una cuarta, empieza otra ronda. Gana quien usa menos rondas.</p>
+<p><b>Las recompensas.</b> Cada código que descifras abre un acceso de la sala de control, mejor cuanto más difícil sea el reto. Cada pista lo baja un nivel. Hay una recompensa cada 6 horas, pero mientras esperas puedes cambiarla por otra de mayor nivel.</p>
 <p><b>Ejemplo.</b> Un comando comprueba «¿Luna es par?» o «¿Luna es impar?», y no sabes cuál. Pruebas con Luna en 1 y sale ✗. Si comprobara «impar» habría salido ✓, así que comprueba «par»: la Luna secreta es par.</p>
 <p><b>El truco.</b> Las reglas de todos los comandos juntas dejan un único código, y ningún comando sobra. Una opción que no permita eso es falsa.</p>
 <p><b>Gana a la máquina.</b> Cada reto tiene una meta de rondas, la que necesitó la máquina. Ganas si la igualas o la mejoras sin usar pistas. En nivel fácil te da una ronda de ventaja.</p>
-<div class="fila pie"><button class="pri" id="bG">Partida guiada</button><button class="sec" data-c>Ir al juego</button></div></dialog>
+<div class="fila pie"><button class="pri" id="bG">Entrenamiento</button><button class="sec" data-c>Ir al juego</button></div></dialog>
 <dialog id="dH" aria-labelledby="tH"><h2 id="tH" class="blanco"></h2><div id="cH" class="blanco"></div><div class="fila"><button class="pri" data-c>Entendido</button></div></dialog>
-<dialog id="dP" aria-labelledby="tP"><h2 id="tP">Sala de control</h2><div class="pdos"><div><div class="sala" id="sala"></div><p id="pP" role="status"></p><button class="pri" id="bU" style="width:100%"></button></div>
+<dialog id="dP" aria-labelledby="tP"><h2 id="tP">Sala de control</h2><div class="pdos"><div><div class="sala" id="sala"></div><p id="pP" role="status"></p><button class="pri" id="bU" style="width:100%">Seguir jugando</button></div>
 <div><h3 style="border:0;padding:0;margin-top:0">Cámaras</h3><div class="cams" id="cams"></div><div id="cP"></div></div></div><div class="fila"><button class="sec" data-c>Volver</button></div></dialog>
 <dialog id="dV" aria-labelledby="cn"><div class="tele"><canvas id="gr" width="560" height="396"></canvas><canvas id="ru" width="280" height="198"></canvas><p class="ro"><span id="cn"></span><span class="rec">REC</span></p><p class="ho" id="ho"></p></div><div class="fila"><button class="sec" id="ca">Anterior</button><button class="pri" data-c>Volver</button><button class="sec" id="cz">Siguiente</button></div></dialog>
-<dialog id="dI" aria-labelledby="tI"><h2 id="tI"></h2><p id="pI"></p><div class="fila"><button class="sec" data-c>Ahora no</button><button class="pri" id="bW">Empezar</button></div></dialog>
 <dialog id="dL" aria-labelledby="tL"><h2 id="tL">Logros</h2><ul class="logros" id="cL"></ul><div class="fila"><button class="sec" data-c>Volver</button></div></dialog>
 <dialog id="dQ" aria-labelledby="tQ"><h2 id="tQ">Pásaselo a otra persona</h2>
 <p>Que apunte con la cámara a este código.</p>
@@ -163,13 +164,13 @@ label.ch{display:flex;gap:10px;align-items:center;min-height:44px}label.ch input
 <h3>Instalar en este dispositivo</h3><div id="ins"></div>
 <div class="fila"><button class="pri" id="bI" hidden>Instalar Resecret</button></div>
 <div class="fila"><button class="sec" data-c>Volver</button></div></dialog>
-<dialog id="dR" aria-labelledby="tR"><h2 id="tR">Te han pasado un reto</h2><p id="pR"></p><div class="fila"><button class="sec" data-c>Seguir con mi partida</button><button class="pri" id="bJ">Jugar ese reto</button></div></dialog>
+<dialog id="dR" aria-labelledby="tR"><h2 id="tR"></h2><p id="pR"></p><div class="fila"><button class="sec" data-c>Seguir con mi reto</button><button class="pri" id="bJ">Cambiar de reto</button></div></dialog>
 <dialog id="dG" aria-labelledby="tG"><h2 id="tG">¡Ya sabes jugar!</h2><p>El código era 3 5 6. Has usado las tres ideas del juego:</p><ol><li>Con ✓, la regla es una de las opciones que tu código cumple.</li><li>Con ✗, es una de las que no cumple.</li><li>Si una opción dejara varios códigos posibles, es falsa.</li></ol><div class="fila"><button class="pri" id="bF">Empezar la misión</button></div></dialog>
 <aside id="coach" aria-live="polite" hidden><div><p id="ct"></p><div class="fila"><button class="sec" id="cx">Salir</button><button class="pri" id="cs">Siguiente</button></div></div></aside>
 <dialog id="dE" aria-labelledby="tE"><h2 id="tE">¿Es este el código secreto?</h2><div class="gran blanco" id="cE"></div><p id="pE" class="blanco"></p>
 <div class="fila"><button class="sec" data-c>Seguir pensando</button><button class="pri" id="bS">Sí, comprobar</button></div></dialog>
 <dialog id="dF" aria-labelledby="tF"><h2 id="tF"></h2><div class="sala" id="sF" hidden></div><p class="est3" id="eF" role="img"></p><div class="gran blanco" id="cF"></div><p id="pF"></p><div id="pre"></div><table class="tab" id="rF"></table>
-<div class="fila"><button class="sec" id="bY" hidden></button><button class="sec" id="bZ" hidden>Mejorar estrellas</button><button class="sec" id="bX">Copiar resultado</button><button class="sec" data-c>Ver los comandos</button></div><div class="fila pie"><button class="pri" id="bO">Otra partida</button></div></dialog>
+<div class="fila"><button class="sec" id="bY"></button><button class="sec" id="bZ">Cambiar de nivel</button><button class="sec" id="bX">Copiar resultado</button><button class="sec" data-c>Ver los comandos</button></div><div class="fila pie"><button class="pri" id="bO">Siguiente reto</button></div></dialog>
 <script src="motor.js"></script>
 <script src="progreso.js"></script>
 <script src="sala.js"></script>
@@ -220,6 +221,7 @@ function pila() {
 }
 
 const hoy = () => { const d = new Date(); return `M-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`; };
+const INICIO = 'F-H027'; // primer reto de quien empieza
 const nueva = () => { const a = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'; return Array.from({ length: 5 }, () => a[Math.random() * a.length | 0]).join(''); };
 const igual = (a, b) => Motor.idx(a) === Motor.idx(b);
 // Ronda abierta: mismas tarjetas, menos de tres comprobaciones y sin una solución fallida después.
@@ -241,9 +243,7 @@ function guardar() { if (guia) return; poner('partida', s); window.claude?.hot?.
 function aviso(t) { $('av').hidden = !t; $('avt').innerHTML = t; }
 
 // Meta contra la máquina. En nivel fácil concede una ronda de ventaja y no cuenta comprobaciones.
-const tope = () => s.regla === 'uno' ? 1 : 3; // intentos
-const agotadas = () => !!s.max && pregs() >= s.max; // comprobaciones contadas
-const REGLAS = { uno: 'Solo tienes un intento para dar la solución.', max: 'Las comprobaciones están contadas.' };
+const TOPE = 3; // intentos
 const meta = () => g.nivel === 'F' ? { r: g.par.r + 1, q: 0 } : { r: g.par.r, q: g.par.q };
 const ganada = () => { const o = meta(), h = hechas(); return s.fin === 'g' && !s.p && (h < o.r || h === o.r && (!o.q || pregs() <= o.q)); };
 
@@ -258,19 +258,19 @@ function lectura(t, a) {
 function todo() {
   const R = abierta(), fin = !!s.fin, a = vista === null ? null : Motor.prueba(g, vista, s.cur);
   const o = meta();
-  $('sub').innerHTML = guia ? 'Partida guiada' : `${s.ruta === undefined ? `${Motor.NIV[g.nivel].n}, reto ${s.cod === hoy() ? 'de hoy' : s.cod}` : `Misión, reto ${s.ruta + 1}`}<span class="meta">Meta: ${pl(o.r, 'ronda')}${o.q ? ` y ${o.q} comprobaciones` : ''}</span>`;
+  $('sub').innerHTML = guia ? 'Entrenamiento' : `${Motor.NIV[g.nivel].n}, reto ${s.cod === hoy() ? 'de hoy' : s.cod}<span class="meta">Meta: ${pl(o.r, 'ronda')}${o.q ? ` y ${o.q} comprobaciones` : ''}</span>`;
   pila();
   $('rm').innerHTML = a === null ? '' : marcaR(a);
   const q = R ? 3 - R.a.length : 0, n = hechas();
   $('est').innerHTML = fin ? (s.fin === 'g' ? `Resuelto en ${pl(n, 'ronda')}` : 'Sin intentos') : tachar ? 'Toca los valores que descartas' :
-    (fallida() ? `<b>${s.cur.join(' ')} ya falló como solución.</b><br>` : '') + (a === null ? '' : `<b>${ABC[vista]}: ${s.cur.join(' ')} ${a ? 'cumple' : 'no cumple'} su regla.</b> ${lectura(vista, a)}<br>`) + (R ? `Ronda ${n}, ${q === 1 ? 'queda 1 comprobación' : `quedan ${q} comprobaciones`}` : a === null ? `Ronda ${n + 1}. Elige tarjetas y toca un comando` : `La siguiente abre la ronda ${n + 1}`) + (s.max ? `<br>${agotadas() ? 'Ya no quedan comprobaciones: deduce y da la solución.' : `Comprobaciones: ${pregs()} de ${s.max}`}` : '');
-  $('car').innerHTML = [0, 1, 2].slice(0, tope()).map(i => `<svg class="${i < s.f.length ? 'z' : ''}" viewBox="0 0 20 26"><path fill="none" stroke="var(--luna)" stroke-width="3" d="M10 11v13M10 17h5M10 22h5"/><circle cx="10" cy="6.500" r="4.500" fill="none" stroke="var(--luna)" stroke-width="3"/></svg>`).join('');
-  $('car').setAttribute('aria-label', `Intentos: ${tope() - s.f.length} de ${tope()}`);
-  $('fi').innerHTML = g.tubos.map((_, t) => { const o = sabida(t); return `<button id="q${t}" data-q="${t}" aria-pressed="${vista === t}" aria-label="Comando ${ABC[t]}${o ? o.a ? ', cumple' : ', no cumple' : ''}" ${fin ? 'disabled' : ''}>${ABC[t]}${o ? marcaR(o.a) : ''}</button>`.replace(!o && agotadas() ? 'aria-pressed' : '\0', 'disabled aria-pressed'); }).join('');
+    (fallida() ? `<b>${s.cur.join(' ')} ya falló como solución.</b><br>` : '') + (a === null ? '' : `<b>${ABC[vista]}: ${s.cur.join(' ')} ${a ? 'cumple' : 'no cumple'} su regla.</b> ${lectura(vista, a)}<br>`) + (R ? `Ronda ${n}, ${q === 1 ? 'queda 1 comprobación' : `quedan ${q} comprobaciones`}` : a === null ? `Ronda ${n + 1}. Elige tarjetas y toca un comando` : `La siguiente abre la ronda ${n + 1}`);
+  $('car').innerHTML = [0, 1, 2].map(i => `<svg class="${i < s.f.length ? 'z' : ''}" viewBox="0 0 20 26"><path fill="none" stroke="var(--luna)" stroke-width="3" d="M10 11v13M10 17h5M10 22h5"/><circle cx="10" cy="6.500" r="4.500" fill="none" stroke="var(--luna)" stroke-width="3"/></svg>`).join('');
+  $('car').setAttribute('aria-label', `Intentos: ${TOPE - s.f.length} de ${TOPE}`);
+  $('fi').innerHTML = g.tubos.map((_, t) => { const o = sabida(t); return `<button id="q${t}" data-q="${t}" aria-pressed="${vista === t}" aria-label="Comando ${ABC[t]}${o ? o.a ? ', cumple' : ', no cumple' : ''}" ${fin ? 'disabled' : ''}>${ABC[t]}${o ? marcaR(o.a) : ''}</button>`; }).join('');
   $('mano').innerHTML = DD.map((d, i) => `<div class="palo" role="group" aria-label="${Motor.NOM[i]}">${ic(d)}${[1, 2, 3, 4, 5, 6].map(n => { const x = s.n[i + '-' + n]; return `<button id="d${i}${n}" data-d="${i}" data-n="${n}" class="b${i} ${x ? 'x' : ''}" aria-pressed="${s.cur[i] === n}" aria-label="${Motor.NOM[i]} ${n}${x ? ', tachado' : ''}" ${fin ? 'disabled' : ''}>${n}</button>`; }).join('')}</div>`).join('');
   $('bT').setAttribute('aria-pressed', tachar); $('bT').textContent = tachar ? 'Dejar de tachar' : 'Tachar valores';
   for (const b of ['bT', 'bP']) $(b).disabled = fin;
-  $('bE').textContent = fin ? 'Seguir jugando' : 'Dar la solución';
+  $('bE').textContent = fin ? 'Siguiente reto' : 'Dar la solución';
   $('log').innerHTML = hechas() ? `<table class="log"><tr><th scope="col">Ronda</th>${g.tubos.map((_, t) => `<th scope="col">${ABC[t]}</th>`).join('')}</tr>${s.r.map(r => `<tr><td>${r.c.join(' ')}</td>${g.tubos.map((_, t) => { const x = r.a.find(x => x[0] === t); return `<td>${x ? marcaR(x[1]) : ''}</td>`; }).join('')}</tr>`).join('')}${s.f.map(f => `<tr><td class="f" colspan="${g.tubos.length + 1}">Solución fallida: ${f.join(' ')}</td></tr>`).join('')}</table>` : '';
   $('cas').classList.toggle('dos', g.tubos.length === 4);
   $('cas').innerHTML = g.tubos.map((f, t) => {
@@ -291,7 +291,6 @@ $('mano').onclick = e => {
 $('fi').onclick = e => {
   const b = e.target.closest('button'); if (!b || s.fin) return;
   const t = +b.dataset.q; tachar = false; aviso('');
-  if (!sabida(t) && agotadas()) return;
   if (!sabida(t)) { let R = abierta(); if (!R) s.r.push(R = { c: s.cur.slice(), a: [] }); R.a.push([t, Motor.prueba(g, t, s.cur)]); }
   vista = t; pintar();
 };
@@ -316,68 +315,79 @@ function choque() {
 }
 const fallida = () => s.f.some(f => igual(f, s.cur));
 $('bE').onclick = () => {
-  if (s.fin) return seguir();
-  $('cE').innerHTML = gran(s.cur); const q = tope() - s.f.length, rep = fallida(), no = rep ? '' : choque();
+  if (s.fin) return abrir(otro());
+  $('cE').innerHTML = gran(s.cur); const q = TOPE - s.f.length, rep = fallida(), no = rep ? '' : choque();
   $('tE').textContent = rep ? 'Ese código ya falló' : no ? 'No encaja con lo que sabes' : '¿Es este el código secreto?';
   $('pE').innerHTML = rep ? 'Ya lo diste como solución y no es el código secreto. Cambia alguna tarjeta.' :
-    (no ? no + '<br>' : '') + (tope() === 1 ? 'Solo tienes este intento: si fallas, termina la partida.' : q === 1 ? 'Es tu último intento: si fallas, termina la partida.' : `Te quedan ${q} intentos. Cada fallo suma una ronda.`);
+    (no ? no + '<br>' : '') + (q === 1 ? 'Es tu último intento: si fallas, termina el reto.' : `Te quedan ${q} intentos. Cada fallo suma una ronda.`);
   $('bS').hidden = rep; $('bS').textContent = no ? 'Probar de todos modos' : 'Sí, comprobar';
   $('dE').showModal();
 };
 $('bS').onclick = () => {
   $('dE').close(); if (s.fin || fallida()) return;
   const c = s.cur.slice(); vista = null;
-  if (igual(c, g.code)) s.fin = 'g'; else { s.f.push(c); s.z = s.r.length; if (s.f.length >= tope()) s.fin = 'p'; }
+  if (igual(c, g.code)) s.fin = 'g'; else { s.f.push(c); s.z = s.r.length; if (s.f.length >= TOPE) s.fin = 'p'; }
   if (guia) { aviso(''); todo(); if (s.fin) $('dG').showModal(); return; }
   if (s.fin) {
     const m = marca[g.nivel] ??= { j: 0, g: 0, m: 0, v: [] };
-    if (!m.v.includes(s.cod)) { m.v.push(s.cod); m.j++; const z = marca.racha ??= { a: 0, m: 0 }; if (ganada()) { m.w = (m.w || 0) + 1; z.m = Math.max(z.m, ++z.a); } else z.a = 0; if (s.fin === 'g') { m.g++; if (!s.p && (!m.m || hechas() < m.m)) m.m = hechas(); } }
-    const premio = Progreso.apuntar(marca, { ganado: s.fin === 'g', victoria: ganada(), pistas: s.p, fallos: s.f.length, rondas: hechas(), meta: meta().r, comprobaciones: pregs(), nivel: g.nivel, fichas: g.tubos, ruta: s.ruta, hoy: s.cod === hoy() ? Progreso.clave(new Date()) : '' });
-    poner('marcador', marca); aviso(''); todo(); final(premio);
+    const repetido = m.v.includes(s.cod);
+    if (!repetido) { m.v.push(s.cod); m.j++; const z = marca.racha ??= { a: 0, m: 0 }; if (ganada()) { m.w = (m.w || 0) + 1; z.m = Math.max(z.m, ++z.a); } else z.a = 0; if (s.fin === 'g') { m.g++; if (!s.p && (!m.m || hechas() < m.m)) m.m = hechas(); } }
+    const fin = Progreso.apuntar(marca, { ganado: s.fin === 'g', victoria: ganada(), pistas: s.p, fallos: s.f.length, rondas: hechas(), meta: meta().r, comprobaciones: pregs(), nivel: g.nivel, fichas: g.tubos, repetido, ahora: Date.now(), hoy: s.cod === hoy() ? Progreso.clave(new Date()) : '' });
+    poner('marcador', marca); aviso(''); todo(); final(fin);
   } else { aviso(`${c.join(' ')} no es el código secreto.`); todo(); }
 };
 const pl = (n, a) => `${n} ${a}${n === 1 ? '' : 's'}`;
-const ruta = () => marca.ruta || {}, luces = n => '★'.repeat(n) + '☆'.repeat(3 - n);
-function abrirRuta(i) {
-  const cod = Progreso.codigo(i, ruta()[i]?.n || 0), { regla } = Progreso.RUTA[i];
-  if (s && s.cod === cod && s.ruta === i && !s.fin) return;
-  const va = () => { abrir(cod); s.ruta = i; if (regla) s.regla = regla; if (regla === 'max') s.max = Motor.suficientes(g) + 1; todo(); scrollTo(0, 0); };
-  if (!regla) return va();
-  $('tI').textContent = `Reto ${i + 1}: especial`;
-  $('pI').textContent = regla === 'uno' ? 'Solo tienes un intento para dar la solución. Asegúrate antes de contestar.' : 'Las comprobaciones están contadas. Elige bien cada pregunta: hay de sobra si las aprovechas.';
-  $('bW').onclick = () => { $('dI').close(); va(); };
-  $('dI').showModal();
+const luces = n => '★'.repeat(n) + '☆'.repeat(3 - n), NV = ['fácil', 'medio', 'difícil'];
+const plazo = ms => { const m = Math.ceil(ms / 6e4), h = m / 60 | 0; return h ? `${h} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`; };
+const nivelO = k => k < 2 ? `${NV[k]} o superior` : NV[k];
+// Estado de las recompensas en una frase.
+function turno() {
+  if (Progreso.hechos(marca) === Progreso.TOTAL) return 'Tienes el control total de la sala.';
+  const q = Progreso.espera(marca, Date.now()); if (!q) return '<b>Recompensa disponible:</b> descifra un código para abrir un acceso.';
+  const k = Progreso.mejora(marca);
+  return `<b>Próxima recompensa en ${plazo(q)}.</b>${k < 0 ? '' : ` Antes, un reto ${nivelO(k)} sin pistas cambiaría la última por otra mejor.`}`;
 }
-function seguir() {
-  if (s.ruta === undefined) return abrir(g.nivel + '-' + nueva());
-  if (s.fin !== 'g') return abrirRuta(s.ruta);
-  const n = Progreso.siguiente(ruta()); n === null ? verRuta() : abrirRuta(s.ruta + 1 < Progreso.RUTA.length && Progreso.abierto(ruta(), s.ruta + 1) && !ruta()[s.ruta + 1]?.e ? s.ruta + 1 : n);
+// Abre un reto. Si hay otro a medias, pregunta antes.
+function cambiar(cod, recibido) {
+  if (s.cod === cod && !s.fin) return;
+  const va = () => { abrir(cod); if (recibido) { s.env = 1; guardar(); } scrollTo(0, 0); };
+  if (s.fin || !s.r.length && !s.f.length) return va();
+  $('tR').textContent = recibido ? 'Te han pasado un reto' : '¿Cambiar de reto?';
+  $('pR').textContent = `${recibido ? `Es el reto ${cod}. Si lo juegas` : 'Si cambias'}, perderás lo que llevas del reto ${s.cod === hoy() ? 'de hoy' : s.cod}.`;
+  $('bJ').onclick = () => { $('dR').close(); va(); };
+  $('dR').showModal();
 }
-function verRuta() {
-  const r = ruta(), n = Progreso.siguiente(r);
-  $('pP').textContent = n === null ? `Control total, con ${Progreso.suma(r)} de 72 estrellas. Repite cualquier reto para mejorarlo.` : `Cada reto resuelto abre un acceso. Llevas ${Progreso.hechos(r)} de 24 y ${pl(Progreso.suma(r), 'estrella')}.`;
-  $('cP').innerHTML = Progreso.CAPITULOS.map((c, k) => `<h3>Nivel ${k + 1}. ${c}</h3><div class="ruta">${Progreso.RUTA.slice(k * 6, k * 6 + 6).map((x, j) => { const i = k * 6 + j, e = r[i]?.e || 0, ab = Progreso.abierto(r, i); return `<button data-r="${i}" class="${e ? 'ya' : ab ? 'aqui' : ''}" ${ab ? '' : 'disabled'} title="${Progreso.ACCESOS[i]}" aria-label="Reto ${i + 1}, ${Progreso.ACCESOS[i].toLowerCase()}${x.regla ? ', especial' : ''}${e ? `, ${pl(e, 'estrella')}` : ab ? '' : ', bloqueado'}">${i + 1}<small>${e ? luces(e) : x.regla ? 'Especial' : '&nbsp;'}</small></button>`; }).join('')}</div>`).join('') + '<p>★★★ ganas a la máquina. ★★ te sobra una ronda. ★ lo descifras con más rondas o con pistas.</p>';
-  $('bU').hidden = n === null; if (n !== null) $('bU').textContent = `Jugar el reto ${n + 1}`;
-  Sala.muestra(Progreso.hechos(r));
+const otro = () => g.nivel + '-' + nueva();
+function verSala() {
+  const sa = Progreso.sala(marca), n = Progreso.hechos(marca);
+  $('pP').innerHTML = `${n === Progreso.TOTAL ? '' : `Llevas ${n} de ${Progreso.TOTAL} accesos. `}${turno()}`;
+  $('cP').innerHTML = Progreso.GRUPOS.map((x, k) => `<h3>${x.n}, nivel ${NV[k]}</h3><ul class="acc">${Progreso.ACCESOS.slice(x.de, x.de + x.hay).map((a, i) => `<li class="${i < sa[k] ? 'ya' : i === sa[k] ? 'aqui' : ''}">${a}${i < sa[k] ? ' ✓' : ''}</li>`).join('')}</ul>`).join('');
+  Sala.muestra(sa);
 }
 function verLogros() {
   const ya = marca.logros || [];
   $('cL').innerHTML = Progreso.LOGROS.map(l => { const t = ya.includes(l.id), a = !t && l.av?.(marca); return `<li class="${t ? 'ya' : ''}"><b>${l.n}${t ? ' ✓' : ''}</b>${l.d}${a ? ` Llevas ${a[0]} de ${a[1]}.<i style="--w:${Math.min(100, a[0] / a[1] * 100)}%"></i>` : ''}</li>`; }).join('');
   $('dL').showModal();
 }
-function final(premio) {
+// Qué se ha ganado al resolver el reto o, si no hay recompensa, por qué.
+function recompensa(x) {
+  const A = Progreso.ACCESOS, n = Progreso.hechos(marca);
+  if (x.i !== undefined) return `<p class="premio"><b>Acceso concedido: ${A[x.i]}.</b> ${x.quita === undefined ? '' : `Sustituye a «${A[x.quita]}», que se desactiva. `}${x.k < x.pide ? `De nivel ${NV[x.pide]} ya los tienes todos, así que es de nivel ${NV[x.k]}. ` : ''}Llevas ${n} de ${Progreso.TOTAL}.</p><p>${turno()}</p>`;
+  return `<p class="turno">${{ todo: '', repetido: '<b>Sin recompensa:</b> este reto ya lo habías jugado. ', pistas: '<b>Sin recompensa:</b> has usado demasiadas pistas. ', nivel: `<b>Sin recompensa:</b> ya tienes todas las que puede dar este reto. Prueba un nivel superior. `, espera: '<b>Sin recompensa nueva:</b> la última que ganaste es igual o mejor. ' }[x.no]}${turno()}</p>`;
+}
+function final({ estrellas: e, nuevos, premio }) {
   const h = hechas(), q = pregs(), win = s.fin === 'g';
   const o = meta(), gana = ganada(), ra = marca.racha?.a || 0;
   $('tF').textContent = gana ? '¡Has ganado a la máquina!' : win ? '¡Código descifrado!' : 'Sin intentos';
-  const e = premio.estrellas, rt = s.ruta;
   $('eF').innerHTML = [1, 2, 3].map(i => i <= e ? '<b>★</b>' : '☆').join(''); $('eF').setAttribute('aria-label', `${pl(e, 'estrella')} de 3`);
   const sg = s.cod === hoy() && win ? Progreso.seguidos(marca.dias || {}, new Date()) : 0;
-  const k = premio.primera ? Sala.esCam(rt) : -1;
-  $('sF').hidden = !premio.primera; $('bY').hidden = rt === undefined; $('bY').textContent = k >= 0 ? 'Ver la cámara' : 'Ver la sala'; $('bY').dataset.k = k;
-  if (premio.primera) { Sala.enciende($('sF'), rt + 1, rt); $('sF').style.setProperty('--y', Sala.encuadre(rt, 1.5) + '%'); }
-  $('pre').innerHTML = (premio.primera ? `<p class="premio"><b>Acceso concedido: ${Progreso.ACCESOS[rt]}.</b> Llevas ${Progreso.hechos(ruta())} de 24.${rt % 6 === 5 ? ` Nivel «${Progreso.CAPITULOS[rt / 6 | 0]}» completado.` : ''}</p>` : '') + (sg ? `<p class="premio"><b>Reto de hoy resuelto.</b> ${sg > 1 ? `Llevas ${sg} días seguidos.` : 'Mañana habrá otro.'}</p>` : '') + premio.nuevos.map(l => `<p class="premio"><b>Logro: ${l.n}.</b> ${l.d}</p>`).join('');
-  $('bO').textContent = rt === undefined ? 'Otra partida' : !win ? 'Intentarlo de nuevo' : Progreso.siguiente(ruta()) === null ? 'Ver la sala' : 'Siguiente reto';
-  $('bZ').hidden = rt === undefined || !win || e > 2;
+  const da = premio && premio.i !== undefined, sa = Progreso.sala(marca), k = da ? Sala.esCam(premio.i) : -1;
+  $('sF').hidden = !da; $('bY').textContent = k >= 0 ? 'Ver la cámara' : 'Ver la sala'; $('bY').dataset.k = k;
+  if (da) {
+    const de = sa.slice(); de[premio.k]--; if (premio.quita !== undefined) de[Progreso.grupo(premio.quita)]++;
+    Sala.enciende($('sF'), sa, de); $('sF').style.setProperty('--y', Sala.encuadre(premio.i, 1.5) + '%');
+  }
+  $('pre').innerHTML = (premio ? recompensa(premio) : '') + (sg ? `<p class="premio"><b>Reto de hoy resuelto.</b> ${sg > 1 ? `Llevas ${sg} días seguidos.` : 'Mañana habrá otro.'}</p>` : '') + nuevos.map(l => `<p class="premio"><b>Logro: ${l.n}.</b> ${l.d}</p>`).join('');
   $('cF').innerHTML = gran(g.code);
   $('pF').textContent = gana ? (ra > 1 ? `Llevas ${ra} victorias seguidas.` : 'Primera victoria de una nueva racha.') : !win ? 'Este era el código. Las opciones verdaderas están marcadas en los comandos.' :
     s.p ? 'Con pistas no cuenta como victoria, pero el código es tuyo.' : h > o.r ? `Te ${h - o.r === 1 ? 'ha sobrado 1 ronda' : `han sobrado ${h - o.r} rondas`} para ganar a la máquina.` : 'Mismas rondas que la máquina, pero con más comprobaciones.';
@@ -389,16 +399,22 @@ $('bX').onclick = async () => {
   const t = `Resecret, reto ${s.cod}: ${s.fin === 'g' ? `resuelto en ${pl(hechas(), 'ronda')} y ${pl(pregs(), 'pregunta')}` : 'no resuelto'}${s.p ? `, con ${pl(s.p, 'pista')}` : ''}.`;
   try { await navigator.clipboard.writeText(t); $('bX').textContent = 'Copiado'; } catch { $('pF').textContent = t; }
 };
-$('bO').onclick = () => { $('dF').close(); seguir(); };
-$('bZ').onclick = () => { $('dF').close(); abrirRuta(s.ruta); };
-$('bY').onclick = e => { const k = +e.currentTarget.dataset.k; $('dF').close(); verRuta(); if (k >= 0) Sala.verCam(k); };
-$('bV').onclick = () => { $('dN').close(); verRuta(); };
+$('bO').onclick = () => { $('dF').close(); abrir(otro()); };
+$('bZ').onclick = () => { $('dF').close(); menu(); };
+$('bY').onclick = e => { const k = +e.currentTarget.dataset.k; $('dF').close(); verSala(); if (k >= 0) Sala.verCam(k); };
+$('bV').onclick = () => { $('dN').close(); verSala(); };
 $('bL').onclick = () => { $('dN').close(); verLogros(); };
-$('bU').onclick = () => { $('dP').close(); abrirRuta(Progreso.siguiente(ruta())); };
-$('cP').onclick = e => { const b = e.target.closest('button'); if (b) { $('dP').close(); abrirRuta(+b.dataset.r); } };
+$('bU').onclick = () => { $('dP').close(); if (s.fin) menu(); };
 
+// Antes de cada pista se avisa de lo que se pierde.
+function costePista() {
+  const de = Progreso.rango(g.nivel, s.p), a = de - 1, t = [];
+  if (de >= 0 && !(marca[g.nivel]?.v || []).includes(s.cod)) t.push(a < 0 ? 'este reto no dará recompensa' : `la recompensa bajará a nivel ${NV[a]}`);
+  if (!s.p) t.push(t.length ? a < 0 ? 'ni contará como victoria' : 'y el reto no contará como victoria' : 'este reto no contará como victoria');
+  return t.length ? `Con ${s.p ? 'otra' : 'una'} pista, ${t.join(' ')}. Para verla, pulsa Pista otra vez.` : '';
+}
 $('bP').onclick = () => {
-  if (!s.p && !s.pa) { s.pa = 1; guardar(); return aviso('Si usas una pista, este reto no contará como victoria. Para verla, pulsa Pista otra vez.'); }
+  const coste = costePista(); if (coste && s.pa !== s.p + 1) { s.pa = s.p + 1; guardar(); return aviso(coste); }
   const v = Motor.quedan(g, obs(), s.f), T = g.tubos.map((_, t) => t), nom = (t, l) => `<b>${ABC[t]}</b>, «${pinta(Motor.FAM[g.tubos[t]].leyes[l][0])}»`;
   const viva = (t, l) => v.some(x => x.ley[t] === l);
   const cada = f => { for (const t of T) for (let l = 0; l < Motor.FAM[g.tubos[t]].leyes.length; l++) if (f(t, l)) return [t, l]; };
@@ -412,26 +428,23 @@ $('bP').onclick = () => {
   s.p++; aviso(txt); guardar(); $('av').scrollIntoView({ block: 'nearest' });
 };
 $('avx').onclick = () => aviso('');
-$('niv').innerHTML = Object.entries(Motor.NIV).map(([k, n]) => `<button id="n${k}" data-n="${k}">${n.n}<small>${n.k} comandos</small></button>`).join('');
-$('niv').onclick = e => { const b = e.target.closest('button'); if (b) { $('dN').close(); abrir(b.dataset.n + '-' + nueva()); } };
+$('niv').onclick = e => { const b = e.target.closest('button'); if (b) { $('dN').close(); cambiar(b.dataset.n + '-' + nueva()); } };
 function menu() {
-  const r = ruta(), n = Progreso.siguiente(r), d = marca.dias || {}, H = new Date(), sg = Progreso.seguidos(d, H), ok = d[Progreso.clave(H)];
-  $('mini').src = Sala.foto(Progreso.hechos(r));
-  $('v1').textContent = n === null ? 'Misión cumplida' : n ? 'Seguir la misión' : 'Empezar la misión';
-  $('v2').textContent = `${n === null ? 'Los 24 accesos' : `Reto ${n + 1} de 24`}, ${pl(Progreso.suma(r), 'estrella')}`;
+  const sa = Progreso.sala(marca), d = marca.dias || {}, H = new Date(), sg = Progreso.seguidos(d, H), ok = d[Progreso.clave(H)];
+  Sala.enciende($('mini'), sa); $('v2').textContent = `${Progreso.hechos(marca)} de ${Progreso.TOTAL} accesos abiertos`; $('tu').innerHTML = turno();
+  const q = Progreso.hechos(marca) < Progreso.TOTAL && Progreso.espera(marca, Date.now());
+  $('niv').innerHTML = Progreso.GRUPOS.map((x, k) => { const p = Progreso.proximo(sa, k), v = Motor.NIV[x.nivel]; return `<button id="n${x.nivel}" data-n="${x.nivel}"><b>${v.n}</b><small>${v.k} comandos</small><span>${p && q && p.k <= marca.turno.k ? `Sin recompensa nueva hasta dentro de ${plazo(q)}` : p ? `${q ? 'Cambia la última por' : 'Abre'}: ${Progreso.ACCESOS[p.i]}${p.k < k ? ` (nivel ${NV[p.k]})` : ''}` : 'Ya tienes todas sus recompensas'}</span></button>`; }).join('');
   $('y1').textContent = ok ? 'Reto de hoy, resuelto' : 'Reto de hoy';
   $('y2').textContent = ok ? `${luces(ok)} ${sg > 1 ? `${sg} días seguidos` : 'Mañana, otro'}` : sg ? `Llevas ${pl(sg, 'día')} seguido${sg > 1 ? 's' : ''}` : 'El mismo para todo el mundo';
   $('sem').innerHTML = [6, 5, 4, 3, 2, 1, 0].map(a => { const x = Progreso.dia(H, a); return `<i class="${d[Progreso.clave(x)] ? 'h' : ''} ${a ? '' : 'u'}">${'DLMXJVS'[x.getDay()]}<br>${x.getDate()}</i>`; }).join('');
   $('bL').textContent = `Logros: ${(marca.logros || []).length} de ${Progreso.LOGROS.length}`;
-}
-$('bN').onclick = () => {
-  menu();
   $('eC').textContent = ''; $('auto').checked = auto; $('ver').checked = ver;
   $('mar').innerHTML = '<tr><th>Marcador</th><th>Resueltos</th><th>Victorias</th><th>Mejor</th></tr>' + Object.entries(Motor.NIV).map(([k, n]) => { const m = marca[k]; return `<tr><th>${n.n}</th><td>${m?.g || 0} de ${m?.j || 0}</td><td>${m?.w || 0}</td><td>${m?.m ? pl(m.m, 'ronda') : 'Sin marca'}</td></tr>`; }).join('') + `<tr><th>Racha</th><td colspan="3">${marca.racha?.a || 0} seguidas, récord ${marca.racha?.m || 0}</td></tr>`;
   $('dN').showModal();
-};
-$('bD').onclick = () => { $('dN').close(); if (s.cod !== hoy()) abrir(hoy()); };
-$('fC').onsubmit = e => { e.preventDefault(); if (abrir($('cod').value)) { $('cod').value = ''; $('dN').close(); } else $('eC').textContent = 'Un código es F, M o D, un guion y de 3 a 10 letras o números.'; };
+}
+$('bN').onclick = menu;
+$('bD').onclick = () => { $('dN').close(); cambiar(hoy()); };
+$('fC').onsubmit = e => { e.preventDefault(); const c = $('cod').value.trim().toUpperCase(); if (/^[FMD]-[A-Z0-9]{3,10}$/.test(c)) { $('cod').value = ''; $('dN').close(); cambiar(c); } else $('eC').textContent = 'Un código es F, M o D, un guion y de 3 a 10 letras o números.'; };
 $('auto').onchange = e => { auto = e.target.checked; poner('auto', auto); todo(); };
 $('ver').onchange = e => { ver = e.target.checked; poner('ver2', ver); todo(); };
 $('bC').onclick = () => $('dC').showModal();
@@ -446,7 +459,7 @@ function ayuda(t) {
   $('dH').showModal();
 }
 
-/* Partida guiada. Cada paso: texto, elemento que se puede tocar y condición para avanzar.
+/* Entrenamiento. Cada paso: texto, elemento que se puede tocar y condición para avanzar.
    Sin condición, avanza con «Siguiente». */
 const PASOS = [
   ['Buscas un código secreto de tres valores. Tienes tres tarjetas de acceso: 1 2 3. Al apilarlas, <b>un solo agujero</b> atraviesa las tres.', '#pila'],
@@ -485,7 +498,7 @@ document.addEventListener('click', e => { if (guia && !e.target.closest('#coach,
 $('cs').onclick = () => { guia.i++; todo(); };
 $('cx').onclick = () => salirGuia();
 $('bG').onclick = guiar;
-$('bF').onclick = () => { $('dG').close(); const mio = recibido(); salirGuia(); if (!mio) { const n = Progreso.siguiente(ruta()); if (n !== null) abrirRuta(n); } };
+$('bF').onclick = () => { $('dG').close(); salirGuia(); if (s.fin) menu(); };
 $('dG').oncancel = () => salirGuia();
 
 /* Compartir e instalar. La dirección publicada es fija: el juego también se abre desde copias locales. */
@@ -523,12 +536,7 @@ function recibir() {
   const cod = m[1].toUpperCase();
   try { history.replaceState(null, '', location.pathname + location.search); } catch {}
   if (guia) salirGuia();
-  if (s.cod === cod) return;
-  const va = () => { abrir(cod); s.env = 1; guardar(); };
-  if (s.fin || !s.r.length && !s.f.length) return va();
-  $('pR').textContent = `Es el reto ${cod}. Si lo juegas, perderás la partida que tienes a medias (${s.cod}).`;
-  $('bJ').onclick = () => { $('dR').close(); va(); };
-  $('dR').showModal();
+  if (s.cod !== cod) cambiar(cod, true);
 }
 addEventListener('hashchange', recibir);
 if ('serviceWorker' in navigator && (enWeb || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
@@ -536,7 +544,7 @@ if ('serviceWorker' in navigator && (enWeb || location.hostname === 'localhost')
 const arranca = d => {
   const st = d?.s || leer('partida', null);
   let ok = false; try { ok = !!st?.cod && abrir(st.cod, st); } catch {}
-  if (!ok) { const n = Progreso.siguiente(ruta()); if (n === null || Progreso.RUTA[n].regla) abrir('F-' + nueva()); else abrirRuta(n); if (!leer('visto', 0)) { poner('visto', 1); $('dC').showModal(); } }
+  if (!ok) { abrir(marca.F ? 'F-' + nueva() : INICIO); if (!leer('visto', 0)) { poner('visto', 1); $('dC').showModal(); } }
   recibir();
 };
 const H = window.claude?.hot; H?.ready ? H.ready(arranca) : arranca(H?.data ?? {});

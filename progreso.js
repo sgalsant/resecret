@@ -1,26 +1,44 @@
-// Progreso de Resecret: misión de 24 retos, estrellas, días jugados y logros. Sin dependencias del navegador.
+// Progreso de Resecret: recompensas, estrellas, días jugados y logros. Sin dependencias del navegador.
 const Progreso = (() => {
-  // 24 retos de dificultad creciente. Regla: 'uno' = un solo intento; 'max' = comprobaciones contadas.
-  const CAPITULOS = ['Perímetro', 'Servidores', 'Vigilancia', 'Mando'];
-  // Lo que abre cada reto en la sala de control, en el mismo orden que RUTA.
+  /* La sala tiene 23 accesos en tres grupos, uno por nivel de dificultad, y cada grupo se abre en orden.
+     Se guarda cuántos hay abiertos de cada grupo: [fácil, medio, difícil]. Con todos llega el control total. */
   const ACCESOS = ['Luces de emergencia', 'Corriente', 'Ventilación', 'Balizas del suelo', 'Consola de guardia', 'Consola de registro',
     'Servidor de correo', 'Servidor de identidades', 'Servidor de copias', 'Servidor de archivos', 'Servidor de planos', 'Servidor de claves',
     'Cámara del pasillo', 'Cámara del garaje', 'Cámara del muelle', 'Cámara del almacén', 'Radar', 'Satélite',
-    'Comunicaciones', 'Sensores', 'Mesa táctica', 'Puesto de mando', 'Pantalla principal', 'Control total'];
-  const RUTA = [
-    ['F-H027'], ['F-H026'], ['F-H237'], ['F-H001'], ['F-H063'], ['F-H103', 'uno'],
-    ['F-H102'], ['F-H029'], ['F-H069'], ['F-H090', 'max'], ['M-H035'], ['M-H078', 'uno'],
-    ['M-H045'], ['M-H069'], ['M-H192'], ['M-H277', 'max'], ['M-H191'], ['M-H073', 'uno'],
-    ['D-H006'], ['D-H008'], ['D-H027', 'max'], ['D-H033'], ['D-H018'], ['D-H019', 'uno']
-  ].map(([cod, regla = '']) => ({ cod, regla }));
+    'Comunicaciones', 'Sensores', 'Mesa táctica', 'Puesto de mando', 'Pantalla principal'];
+  const GRUPOS = [{ nivel: 'F', n: 'Perímetro', de: 0, hay: 6 }, { nivel: 'M', n: 'Servidores y vigilancia', de: 6, hay: 12 }, { nivel: 'D', n: 'Mando', de: 18, hay: 5 }];
+  const TOTAL = ACCESOS.length, ESPERA = 6 * 3600e3;
 
-  // Al repetir un reto se usa otro código, porque el anterior ya se conoce.
-  const codigo = (i, veces) => RUTA[i].cod + (veces ? 'V' + veces : '');
+  // Accesos abiertos. Quien jugó la versión de los 24 retos en orden conserva los que tenía.
+  const sala = marca => marca.sala ??= GRUPOS.map(g => Array.from({ length: g.hay }, (_, i) => g.de + i).filter(i => marca.ruta?.[i]?.e).length);
+  const hechos = marca => sala(marca).reduce((a, b) => a + b, 0);
+  const grupo = i => GRUPOS.findIndex(g => i >= g.de && i < g.de + g.hay);
+  const tiene = (sa, i) => i >= TOTAL ? sa.reduce((a, b) => a + b, 0) === TOTAL : sa[grupo(i)] > i - GRUPOS[grupo(i)].de;
+  // Próximo acceso de un nivel: si ya están todos, del inmediatamente inferior, y así hacia abajo. null si no queda ninguno.
+  function proximo(sa, k) { for (; k >= 0; k--) if (sa[k] < GRUPOS[k].hay) return { k, i: GRUPOS[k].de + sa[k] }; return null; }
+  // Milisegundos hasta que se pueda ganar otra recompensa. Si el reloj se ha atrasado, no se espera.
+  const espera = (marca, ahora) => { const d = ahora - (marca.turno?.t ?? -Infinity); return d >= 0 && d < ESPERA ? ESPERA - d : 0; };
+  // Nivel de la recompensa: el del reto, menos uno por cada pista. Por debajo de fácil no hay.
+  const rango = (nivel, pistas) => GRUPOS.findIndex(g => g.nivel === nivel) - pistas;
+  // Durante la espera, nivel más bajo que mejoraría la última recompensa, o -1.
+  const mejora = marca => GRUPOS.findIndex((_, k) => (proximo(sala(marca), k)?.k ?? -1) > marca.turno.k);
+
+  /* Entrega la recompensa de un reto resuelto. Solo hay una cada 6 horas; en ese tiempo, un reto que dé
+     otra de mayor nivel la sustituye. Devuelve { i, k, pide, quita } o { no: motivo }. */
+  function premiar(marca, { nivel, pistas, repetido, ahora }) {
+    const sa = sala(marca), pide = rango(nivel, pistas);
+    if (hechos(marca) === TOTAL) return { no: 'todo' };
+    if (repetido) return { no: 'repetido' };
+    if (pide < 0) return { no: 'pistas' };
+    const x = proximo(sa, pide), t = marca.turno, queda = espera(marca, ahora);
+    if (!x) return { no: 'nivel' };
+    if (queda && x.k <= t.k) return { no: 'espera' };
+    let quita; if (queda) quita = GRUPOS[t.k].de + --sa[t.k];
+    sa[x.k]++; marca.turno = { t: queda ? t.t : ahora, k: x.k };
+    return { ...x, pide, quita };
+  }
+
   const estrellas = ({ ganado, victoria, pistas, rondas, meta }) => !ganado ? 0 : pistas ? 1 : victoria ? 3 : rondas <= meta + 1 ? 2 : 1;
-  const abierto = (ruta, i) => i === 0 || (ruta[i - 1]?.e || 0) > 0;
-  const hechos = ruta => RUTA.filter((_, i) => ruta[i]?.e).length;
-  const suma = ruta => RUTA.reduce((n, _, i) => n + (ruta[i]?.e || 0), 0);
-  const siguiente = ruta => { const i = RUTA.findIndex((_, i) => !ruta[i]?.e); return i < 0 ? null : i; };
 
   const clave = d => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
   const dia = (hoy, atras) => new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() - atras);
@@ -31,7 +49,7 @@ const Progreso = (() => {
     return n;
   }
 
-  // Logros: [id, nombre, qué hay que hacer, condición(partida, marca), avance opcional]
+  // Logros: [id, nombre, qué hay que hacer, condición(reto, marca), avance opcional]
   const LOGROS = [
     ['primero', 'Primer acceso', 'Descifra un código.', p => p.ganado],
     ['maquina', 'Mejor que la máquina', 'Gana a la máquina.', p => p.victoria],
@@ -43,21 +61,20 @@ const Progreso = (() => {
     ['racha7', 'Imparable', 'Gana 7 veces seguidas.', (p, m) => (m.racha?.m || 0) >= 7, m => [m.racha?.m || 0, 7]],
     ['dias5', 'Costumbre', 'Resuelve el reto de hoy 5 días, seguidos o no.', (p, m) => Object.keys(m.dias || {}).length >= 5, m => [Object.keys(m.dias || {}).length, 5]],
     ['fichas', 'Experiencia', 'Resuelve retos con 30 comandos distintos.', (p, m) => (m.fam || []).length >= 30, m => [(m.fam || []).length, 30]],
-    ['medio', 'Media sala', 'Abre 12 accesos de la misión.', (p, m) => hechos(m.ruta || {}) >= 12, m => [hechos(m.ruta || {}), 12]],
-    ['tapiz', 'Control total', 'Abre los 24 accesos de la misión.', (p, m) => hechos(m.ruta || {}) >= 24, m => [hechos(m.ruta || {}), 24]]
+    ['medio', 'Media sala', 'Ten abiertos 12 accesos de la sala.', (p, m) => hechos(m) >= 12, m => [hechos(m), 12]],
+    ['tapiz', 'Control total', `Abre los ${TOTAL} accesos de la sala.`, (p, m) => hechos(m) >= TOTAL, m => [hechos(m), TOTAL]]
   ].map(([id, n, d, si, av]) => ({ id, n, d, si, av }));
 
-  /* Apunta el final de una partida en la marca y devuelve { estrellas, nuevos, primera }.
-     p: { ganado, victoria, pistas, fallos, rondas, meta, comprobaciones, nivel, fichas, ruta, hoy } */
+  /* Apunta el final de un reto en la marca y devuelve { estrellas, nuevos, premio }.
+     p: { ganado, victoria, pistas, fallos, rondas, meta, comprobaciones, nivel, fichas, hoy, repetido, ahora } */
   function apuntar(marca, p) {
-    const e = estrellas(p), primera = p.ganado && p.ruta !== undefined && !marca.ruta?.[p.ruta]?.e;
-    if (p.ruta !== undefined) { const r = (marca.ruta ??= {})[p.ruta] ??= { e: 0, n: 0 }; r.n++; r.e = Math.max(r.e, e); }
+    const e = estrellas(p), premio = p.ganado ? premiar(marca, p) : null;
     if (p.hoy && p.ganado) (marca.dias ??= {})[p.hoy] = Math.max(marca.dias[p.hoy] || 0, e);
     if (p.ganado) marca.fam = [...new Set([...(marca.fam || []), ...p.fichas])];
     const ya = marca.logros ??= [], nuevos = LOGROS.filter(l => !ya.includes(l.id) && l.si(p, marca));
     ya.push(...nuevos.map(l => l.id));
-    return { estrellas: e, nuevos, primera };
+    return { estrellas: e, nuevos, premio };
   }
-  return { CAPITULOS, ACCESOS, RUTA, LOGROS, codigo, estrellas, abierto, hechos, suma, siguiente, clave, dia, seguidos, apuntar };
+  return { ACCESOS, GRUPOS, TOTAL, ESPERA, LOGROS, sala, hechos, grupo, tiene, proximo, espera, rango, mejora, premiar, estrellas, clave, dia, seguidos, apuntar };
 })();
 if (typeof module !== 'undefined') module.exports = Progreso;

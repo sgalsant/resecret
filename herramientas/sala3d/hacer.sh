@@ -12,8 +12,9 @@ for i in "${ids[@]}"; do wait "$i"; done
 echo '3/5 Vídeos'; "$PY" montaje.py salida
 echo '4/5 Sala'; "$PY" sala.py "$PWD" $A_SALA $M_SALA "$PWD/p4" > p4/sala.log 2>&1; "$PY" sala.py "$PWD" $A_SALA $M_HOLO "$PWD/p5" holo > p5/sala.log 2>&1
 grep -h '^CAMARA' p4/sala.log > salida/monitores.txt; cp p5/g20_* p4/
-echo '5/5 Revelado'; "$PY" revela.py p4 f4 "$(seq -s, 0 24)" $A_SALA > f4/revela.log 2>&1
+echo '5/5 Revelado'; "$PY" revela.py p4 f4 $A_SALA > f4/revela.log 2>&1
 "$PY" -c "
+import glob, os
 from PIL import Image
-for n in range(25): Image.open(f'f4/{n:02d}.png').save(f'salida/{n:02d}.webp', quality=82, method=6)"
+for f in glob.glob('f4/*.png'): Image.open(f).save('salida/'+os.path.basename(f)[:-4]+'.webp', quality=82, method=6)"
 echo "Listo: $(ls salida | wc -l) archivos en salida/"

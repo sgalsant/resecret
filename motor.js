@@ -77,7 +77,7 @@ const Motor = (() => {
 
   const NIV = {
     F: { n: 'Fácil', k: 4, nuevas: 2, min: 5, max: 14 },
-    M: { n: 'Media', k: 5, nuevas: 3, r: 2, min: 12, max: 40 },
+    M: { n: 'Medio', k: 5, nuevas: 3, r: 2, min: 12, max: 40 },
     D: { n: 'Difícil', k: 6, nuevas: 3, r: 2, min: 25, max: 110 }
   };
   const idx = c => (c[0] - 1) * 36 + (c[1] - 1) * 6 + c[2] - 1;
@@ -194,15 +194,9 @@ const Motor = (() => {
     };
   }
 
-  // Comprobaciones que bastan jugando como la máquina, sea cual sea la solución.
-  function suficientes(g) {
-    const vistos = new Set();
-    return Math.max(...g.v.filter(x => !vistos.has(x.c) && vistos.add(x.c)).map(x => maquina(g.tubos, g.v, x).q));
-  }
-
   const prueba = (g, t, code) => FAM[g.tubos[t]].v[g.ley[t]][idx(code)];
   // Lo que sigue siendo posible tras las respuestas (obs: {t, code, a}) y las transmisiones fallidas.
   const quedan = (g, obs, fallos) => g.v.filter(x => obs.every(o => FAM[g.tubos[o.t]].v[x.ley[o.t]][idx(o.code)] === o.a) && !fallos.some(f => idx(f) === x.c));
-  return { N, NOM, FAM, NIV, CODES, crear, guiada, ejemplos, suficientes, prueba, quedan, distintos, mejor, idx };
+  return { N, NOM, FAM, NIV, CODES, crear, guiada, ejemplos, prueba, quedan, distintos, mejor, idx };
 })();
 if (typeof module !== 'undefined') module.exports = Motor;
